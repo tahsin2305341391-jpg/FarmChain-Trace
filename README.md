@@ -1,1 +1,109 @@
 # FarmChain Trace
+
+## Project Title
+FarmChain Trace: Farm-to-Table Supply Chain Traceability Platform
+
+## Project Overview
+FarmChain Trace is a web-based agricultural supply chain
+traceability platform designed to track agricultural products
+from farmers to distributors, retailers, and consumers.
+
+The system aims to improve transparency, accountability,
+product authenticity, and consumer trust through QR-code-based
+traceability and SHA-256 hash-linked custody records.
+
+## Project Objectives
+- Track agricultural products throughout the supply chain.
+- Maintain product batch and custody records.
+- Provide QR-code-based product traceability.
+- Detect unauthorized modifications to custody records.
+- Improve transparency and consumer trust.
+
+## Planned System Features
+- Role-based authentication and authorization
+- Farmer batch registration
+- Distributor custody management
+- Retailer product management
+- QR code generation and scanning
+- Public product traceability
+- Hash-chain integrity verification
+- Admin dashboard
+
+## Planned Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React.js, Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Database | PostgreSQL |
+| Authentication | JWT, bcrypt |
+| Data Integrity | SHA-256 |
+| QR Code | qrcode, html5-qrcode |
+| Version Control | Git, GitHub |
+| Project Management | Notion |
+
+## Repository Structure
+
+    FarmChain-Trace/
+    ├── frontend/
+    ├── backend/
+    ├── database/
+    ├── tests/
+    ├── docs/
+    │   ├── diagrams/
+    │   ├── Project-Proposal.md
+    │   ├── SRS.md
+    │   ├── System-Design.md
+    │   ├── API-Documentation.md
+    │   ├── Test-Cases.md
+    │   └── Traceability-Matrix.md
+    ├── README.md
+    ├── JOURNAL.md
+    ├── CONTRIBUTING.md
+    ├── .env.example
+    └── .gitignore
+
+## Project Documentation
+
+- [Project Proposal](docs/Project-Proposal.md)
+- [Software Requirements Specification](docs/SRS.md)
+- [System Design](docs/System-Design.md)
+- [API Documentation](docs/API-Documentation.md)
+- [Test Cases](docs/Test-Cases.md)
+- [Requirements Traceability Matrix](docs/Traceability-Matrix.md)
+- [Project Journal](JOURNAL.md)
+- [Contribution Guidelines](CONTRIBUTING.md)
+
+## Team Members
+
+| Member | Student ID | GitHub |
+|---|---|---|
+| Tahsin | 2305341391 | [GitHub](https://github.com/tahsin2305341391-jpg) |
+| Joya | 2305341509 | [GitHub](https://github.com/joya2305341509-lab) |
+
+## Contribution Tracking
+
+| Member | Completed Contributions |
+|---|---|
+| Tahsin | Repository initialization, folder structure, Gitignore configuration, README documentation |
+| Joya | Contributions pending |
+
+Individual contributions will be updated based on actual
+completed work, Git commit history, and project journal entries.
+
+## Branch Strategy
+- develop: Development and integration
+- main: Planned stable production release
+- feature branches: Individual feature development
+
+## Project Management
+Notion Workspace: To be updated
+
+## Live Deployment
+Live Application URL: To be updated
+
+## Project Status
+Initial documentation and system planning phase.
+
+## Institution
+Daffodil International University (DIU)
