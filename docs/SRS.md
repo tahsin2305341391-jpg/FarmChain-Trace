@@ -11,7 +11,7 @@
 |---|---|
 | Project Name | FarmChain Trace |
 | Document Type | Software Requirements Specification |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Draft |
 | Created Date | 29 November 2026 |
 | Institution | Daffodil International University |
@@ -29,6 +29,7 @@
 | Version | Date | Description |
 |---|---|---|
 | 0.1 | 29 November 2026 | Initial SRS structure, introduction and product overview |
+| 0.2 | 29 November 2026 | User classes, permissions, operating environment and system characteristics |
 
 ---
 
@@ -337,5 +338,337 @@ and supports system management.
 Detailed user roles, transfer rules, permissions,
 functional requirements, and acceptance criteria
 will be defined in subsequent sections.
+
+---
+
+## 2.4 User Classes and Characteristics
+
+FarmChain Trace supports five primary user classes.
+Each user class has specific responsibilities,
+access permissions, and system interaction requirements.
+
+### 2.4.1 Farmer
+
+Farmers are responsible for registering agricultural
+product batches and initiating supply chain traceability.
+
+Primary responsibilities:
+
+- Authenticate using a registered account.
+- Access the farmer dashboard.
+- Register agricultural product batches.
+- Provide product name, quantity, unit, harvest date,
+  and origin information.
+- View registered product batches.
+- Initiate custody transfers to authorized distributors.
+- Monitor batch status and custody history.
+
+User characteristics:
+
+- Basic digital literacy.
+- Ability to use a smartphone or computer.
+- Limited technical knowledge may be expected.
+- Requires a simple and accessible interface.
+
+### 2.4.2 Distributor
+
+Distributors are responsible for receiving, transporting,
+and transferring agricultural product batches.
+
+Primary responsibilities:
+
+- Authenticate using a registered account.
+- Access the distributor dashboard.
+- View incoming custody transfer requests.
+- Accept authorized product batch transfers.
+- Record product movement and location information.
+- View currently held product batches.
+- Initiate custody transfers to authorized retailers.
+- Review relevant custody history.
+
+User characteristics:
+
+- Basic knowledge of supply chain operations.
+- Ability to maintain accurate digital records.
+- Requires efficient batch and custody management tools.
+
+### 2.4.3 Retailer
+
+Retailers are responsible for receiving agricultural
+products and making them available to consumers.
+
+Primary responsibilities:
+
+- Authenticate using a registered account.
+- Access the retailer dashboard.
+- Receive authorized product batch transfers.
+- View product and custody information.
+- Update product availability status.
+- Generate product traceability QR codes.
+- Display or print QR codes for consumer access.
+
+User characteristics:
+
+- Basic knowledge of product and inventory management.
+- Ability to operate web-based applications.
+- Requires convenient product management and QR tools.
+
+### 2.4.4 Consumer
+
+Consumers are public users who access agricultural
+product traceability information.
+
+Primary responsibilities:
+
+- Scan a product QR code.
+- Access the public traceability page.
+- View permitted product origin information.
+- View chronological custody history.
+- View product availability information.
+- View custody record integrity verification results.
+
+User characteristics:
+
+- No registered account is required.
+- May have limited technical knowledge.
+- Primarily expected to use mobile devices.
+- Requires a simple and readable interface.
+
+Consumers shall not have permission to modify
+product batches, custody records, or user accounts.
+
+### 2.4.5 Administrator
+
+Administrators are responsible for authorized system
+management and operational monitoring.
+
+Primary responsibilities:
+
+- Authenticate using an administrator account.
+- Access the administrative dashboard.
+- View and manage registered user accounts.
+- Manage account activation status.
+- Monitor agricultural product batches.
+- Review custody history.
+- Monitor integrity verification results.
+- Review relevant system activity.
+
+User characteristics:
+
+- Familiarity with web-based administration tools.
+- Understanding of user roles and system operations.
+- Requires secure and organized monitoring interfaces.
+
+Administrative privileges shall not permit ordinary
+application-level modification or deletion of historical
+custody records.
+
+## 2.5 User Role and Permission Overview
+
+The following matrix summarizes the planned access
+permissions for each user class.
+
+| System Function | Farmer | Distributor | Retailer | Consumer | Admin |
+|---|---|---|---|---|---|
+| Account authentication | Yes | Yes | Yes | Not required | Yes |
+| Register product batch | Yes | No | No | No | No |
+| View authorized batches | Yes | Yes | Yes | Public data only | Yes |
+| Initiate custody transfer | Yes | Yes | No | No | No |
+| Accept custody transfer | No | Yes | Yes | No | No |
+| Record movement and location | No | Yes | No | No | No |
+| Update product availability | No | No | Yes | No | No |
+| Generate QR code | No | No | Yes | No | No |
+| Access public traceability | Yes | Yes | Yes | Yes | Yes |
+| View integrity verification | Authorized | Authorized | Authorized | Public result | Yes |
+| Manage user accounts | No | No | No | No | Yes |
+| Monitor system-wide records | No | No | No | No | Yes |
+| Modify historical custody logs | No | No | No | No | No |
+
+Detailed authorization requirements will be specified
+in the functional and security requirements sections.
+
+## 2.6 Operating Environment
+
+FarmChain Trace will operate as a browser-based
+application accessible through an internet connection.
+
+### 2.6.1 Client Environment
+
+Supported device categories:
+
+- Desktop computers.
+- Laptop computers.
+- Smartphones.
+- Tablets.
+
+Target operating systems:
+
+- Windows.
+- macOS.
+- Linux.
+- Android.
+- iOS.
+
+Target web browsers:
+
+- Google Chrome.
+- Mozilla Firefox.
+- Microsoft Edge.
+- Safari.
+
+Browser compatibility will be verified during testing.
+
+The QR scanning feature requires a compatible camera
+and browser camera permission.
+
+Manual access through the traceability URL shall remain
+available when camera scanning is unavailable.
+
+### 2.6.2 Frontend Environment
+
+The planned frontend technologies are:
+
+- React.js.
+- Tailwind CSS.
+- JavaScript.
+- HTML5.
+- CSS3.
+- html5-qrcode.
+
+The frontend will provide responsive user interfaces,
+role-specific dashboards, forms, and public
+traceability pages.
+
+### 2.6.3 Backend Environment
+
+The planned backend technologies are:
+
+- Node.js.
+- Express.js.
+- RESTful APIs.
+- JSON.
+- JWT-based authentication.
+- bcrypt password hashing.
+- SHA-256 cryptographic hashing.
+- qrcode library.
+
+The backend will process application requests,
+enforce authorization, validate input, manage
+custody operations, and perform integrity verification.
+
+### 2.6.4 Database Environment
+
+PostgreSQL will be used as the relational database
+management system.
+
+The database will maintain:
+
+- User account information.
+- Agricultural product batch records.
+- Custody event records.
+- Custody transfer information.
+- Product availability information.
+- Hash-chain verification data.
+
+The final database schema will be defined during
+the system design phase.
+
+### 2.6.5 Development Environment
+
+| Component | Planned Tool |
+|---|---|
+| Code Editor | Visual Studio Code |
+| Version Control | Git |
+| Repository Hosting | GitHub |
+| Project Management | Notion |
+| API Testing | Postman or equivalent |
+| Database Management | PostgreSQL client tools |
+| Package Management | npm |
+| Documentation | Markdown |
+
+### 2.6.6 Deployment Environment
+
+The application is planned for public cloud deployment.
+
+Candidate deployment services include:
+
+- Vercel for frontend hosting.
+- Render for backend hosting.
+- Railway or another compatible PostgreSQL hosting service.
+
+Final hosting providers will be selected according
+to availability, compatibility, and project budget.
+
+The deployed application shall use HTTPS for
+network communication.
+
+## 2.7 System Characteristics
+
+### 2.7.1 Centralized Architecture
+
+FarmChain Trace will maintain application data within
+a centralized database rather than a distributed
+blockchain network.
+
+### 2.7.2 Role-Based Access
+
+System functions will be restricted according to
+authenticated user roles and resource ownership.
+
+### 2.7.3 Batch-Based Traceability
+
+Agricultural products will be tracked using unique
+product batch identifiers.
+
+### 2.7.4 Chronological Custody History
+
+Custody events will be maintained in chronological
+order to represent the recorded supply chain journey.
+
+### 2.7.5 Hash-Linked Custody Records
+
+Custody records will be linked using SHA-256 hashes.
+
+Each record will reference the preceding record hash
+where applicable.
+
+Integrity verification will identify inconsistencies
+in the stored hash chain.
+
+This mechanism provides tamper evidence within its
+defined trust assumptions. It does not guarantee
+physical product authenticity or protection against
+complete privileged database rewriting.
+
+### 2.7.6 Public Traceability
+
+Consumers will access permitted product information
+without authentication through a unique traceability
+URL encoded in a QR code.
+
+### 2.7.7 Responsive Web Interface
+
+The application will provide interfaces suitable
+for desktop and mobile browser environments.
+
+### 2.7.8 Data Privacy
+
+Public traceability pages will expose only approved
+product and custody information.
+
+Passwords, authentication tokens, private contact
+details, and restricted account information shall
+not be exposed through public interfaces.
+
+### 2.7.9 Maintainability
+
+The system will use a modular architecture to support
+development, testing, maintenance, and future extension.
+
+### 2.7.10 Extensibility
+
+The system architecture should support future
+enhancements without requiring unnecessary changes
+to existing core functionality.
 
 ---
