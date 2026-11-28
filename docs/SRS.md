@@ -11,7 +11,7 @@
 |---|---|
 | Project Name | FarmChain Trace |
 | Document Type | Software Requirements Specification |
-| Version | 0.8 |
+| Version | 0.9 |
 | Status | Draft |
 | Created Date | 29 November 2026 |
 | Institution | Daffodil International University |
@@ -36,6 +36,7 @@
 | 0.6 | 29 November 2026 | External interface requirements and API communication conventions |
 | 0.7 | 29 November 2026 | Data requirements, logical data model and security requirements |
 | 0.8 | 29 November 2026 | Business rules and system constraints |
+| 0.9 | 29 November 2026 | Assumptions, dependencies and system design references |
 
 ---
 
@@ -2378,5 +2379,309 @@ The following constraints define the technical, operational and project boundari
 | Total | 80 |
 
 Constraints shall be reviewed for consistency with the functional and non-functional requirements and mapped to applicable design and verification evidence.
+
+---
+
+# 10. Assumptions and Dependencies
+
+## 10.1 Overview
+
+This section documents assumptions and dependencies that influence the design, implementation, operation and verification of FarmChain Trace. Assumptions are identified using AS identifiers and dependencies using DEP identifiers. These statements remain subject to technical review.
+
+## 10.2 General System Assumptions
+
+| ID | Description |
+|---|---|
+| AS-001 | The system operates as a centralized web application. |
+| AS-002 | The system supports the agricultural supply chain. |
+| AS-003 | Farmers register agricultural product batches. |
+| AS-004 | Distributors record authorized custody and movement events. |
+| AS-005 | Retailers manage received batches and product availability. |
+| AS-006 | Consumers access approved traceability information. |
+| AS-007 | Administrators manage authorized system operations. |
+| AS-008 | Users understand their assigned responsibilities. |
+| AS-009 | Physical product handling occurs outside the application. |
+| AS-010 | Traceability records depend on information supplied by authorized users. |
+
+## 10.3 User Assumptions
+
+| ID | Description |
+|---|---|
+| AS-011 | Authorized users possess valid account credentials. |
+| AS-012 | Users have basic web browsing knowledge. |
+| AS-013 | Users provide accurate registration information. |
+| AS-014 | Farmers provide accurate product and harvest information. |
+| AS-015 | Distributors provide accurate movement information. |
+| AS-016 | Retailers maintain accurate availability information. |
+| AS-017 | Users protect their account credentials. |
+| AS-018 | Users report suspected unauthorized account activity. |
+| AS-019 | Consumers can access a supported web browser. |
+| AS-020 | Camera access is optional when a direct traceability URL is available. |
+
+## 10.4 Operational Assumptions
+
+| ID | Description |
+|---|---|
+| AS-021 | Physical custody transfers are coordinated by participating organizations. |
+| AS-022 | Recipients confirm custody only after receiving the corresponding batch. |
+| AS-023 | Custody events are recorded within a reasonable operational period. |
+| AS-024 | Product batches retain their assigned identifiers. |
+| AS-025 | QR labels remain associated with the correct physical batches. |
+| AS-026 | Users follow the documented custody workflow. |
+| AS-027 | Administrators review reported operational problems. |
+| AS-028 | Network interruptions may temporarily prevent online operations. |
+| AS-029 | Operational corrections follow authorized procedures. |
+| AS-030 | Participating organizations cooperate in maintaining traceability records. |
+
+## 10.5 Technical Assumptions
+
+| ID | Description |
+|---|---|
+| AS-031 | Supported browsers provide required web application capabilities. |
+| AS-032 | Client devices can establish network connections to the application. |
+| AS-033 | The backend runs in a supported Node.js environment. |
+| AS-034 | PostgreSQL supports required relational database operations. |
+| AS-035 | Deployment environments support secure configuration. |
+| AS-036 | Cryptographic libraries provide SHA-256 functionality. |
+| AS-037 | Password hashing libraries support bcrypt. |
+| AS-038 | JWT libraries support signature and expiration validation. |
+| AS-039 | Compatible devices support browser camera access when permitted. |
+| AS-040 | Development environments support Git and package management. |
+
+## 10.6 Data Assumptions
+
+| ID | Description |
+|---|---|
+| AS-041 | Each batch has a unique system identifier. |
+| AS-042 | Public traceability identifiers remain stable. |
+| AS-043 | Authorized users provide required data fields. |
+| AS-044 | Harvest dates represent the information declared by farmers. |
+| AS-045 | Quantities and units follow documented validation rules. |
+| AS-046 | Server timestamps are used for recorded custody events. |
+| AS-047 | Database transactions support atomic state changes. |
+| AS-048 | Historical custody events are retained according to documented policies. |
+| AS-049 | Hash-chain verification depends on consistent canonical serialization. |
+| AS-050 | Hash-chain consistency does not establish physical product authenticity. |
+
+## 10.7 Software Dependencies
+
+| ID | Description |
+|---|---|
+| DEP-001 | React supports frontend application development. |
+| DEP-002 | Tailwind CSS supports frontend styling. |
+| DEP-003 | Node.js provides the backend runtime. |
+| DEP-004 | Express supports REST API implementation. |
+| DEP-005 | A compatible PostgreSQL client supports database communication. |
+| DEP-006 | bcrypt supports password hashing. |
+| DEP-007 | A compatible JWT library supports token operations. |
+| DEP-008 | Node.js cryptographic functionality supports SHA-256 hashing. |
+| DEP-009 | A compatible QR generation library supports QR label creation. |
+| DEP-010 | A compatible browser QR scanning library supports camera-based scanning. |
+
+## 10.8 Infrastructure Dependencies
+
+| ID | Description |
+|---|---|
+| DEP-011 | A supported PostgreSQL database service is required. |
+| DEP-012 | A backend hosting environment is required. |
+| DEP-013 | A frontend hosting environment is required. |
+| DEP-014 | Reliable network connectivity supports online operations. |
+| DEP-015 | HTTPS configuration is required for production communication. |
+| DEP-016 | Secure environment variable configuration is required. |
+| DEP-017 | Database backup facilities support recovery procedures. |
+| DEP-018 | Persistent database storage supports historical records. |
+| DEP-019 | Hosting resources must support the selected demonstration workload. |
+| DEP-020 | Deployment environments must support documented runtime versions. |
+
+## 10.9 External Service Dependencies
+
+| ID | Description |
+|---|---|
+| DEP-021 | GitHub supports remote source code management. |
+| DEP-022 | Notion supports project planning and documentation tracking. |
+| DEP-023 | Package registries support dependency installation. |
+| DEP-024 | Hosting providers support application deployment. |
+| DEP-025 | Database providers support managed database operations where selected. |
+| DEP-026 | Browser vendors maintain supported browser capabilities. |
+| DEP-027 | Operating systems provide compatible camera permissions. |
+| DEP-028 | DNS services support deployed application addressing. |
+| DEP-029 | Certificate services support HTTPS configuration. |
+| DEP-030 | External service availability may affect development or deployment. |
+
+## 10.10 Project Dependencies
+
+| ID | Description |
+|---|---|
+| DEP-031 | Team members coordinate assigned development responsibilities. |
+| DEP-032 | Requirements are reviewed before final implementation decisions. |
+| DEP-033 | System design artifacts guide application implementation. |
+| DEP-034 | Database migrations establish the required schema. |
+| DEP-035 | API documentation supports frontend and backend integration. |
+| DEP-036 | Test cases support requirements verification. |
+| DEP-037 | Git history records completed repository changes. |
+| DEP-038 | The development journal records actual development activities. |
+| DEP-039 | Deployment depends on successful integration and configuration. |
+| DEP-040 | Final acceptance depends on documented verification and supervisor review. |
+
+## 10.11 Risks and Mitigation Strategies
+
+| Risk | Proposed mitigation |
+
+|---|---|
+
+| Inaccurate user-entered data | Input validation and operational review |
+
+| Unauthorized access | Authentication, authorization and security testing |
+
+| Database failure | Backups and tested recovery procedures |
+
+| Concurrent custody transfers | Transactions and concurrency controls |
+
+| QR label damage | Direct traceability URL and label regeneration |
+
+| Network interruption | Clear error handling and safe retry procedures |
+
+| Hosting service interruption | Documented deployment and recovery procedures |
+
+| Privileged database modification | Restricted access and integrity verification, with documented limitations |
+
+| Integration delays | Incremental integration and documented API contracts |
+
+| Dependency vulnerabilities | Dependency review and supported versions |
+
+## 10.12 Assumptions and Dependencies Summary
+
+| Category | Count |
+
+|---|---:|
+
+| Assumptions | 50 |
+
+| Dependencies | 40 |
+
+| Total | 90 |
+
+The assumptions, dependencies and proposed mitigation strategies shall be reviewed during detailed design and project verification.
+
+---
+
+# 11. System Design References
+
+## 11.1 Overview
+
+This section identifies the planned system design artifacts for FarmChain Trace. The artifacts shall translate the documented requirements into an implementable system design.
+
+System design references use SD identifiers. These identifiers represent planned design deliverables rather than additional functional requirements.
+
+## 11.2 System Design Documentation Structure
+
+The primary system design document is docs/System-Design.md. Supporting design artifacts are planned under docs/diagrams/. API specifications and traceability records are maintained in their respective documentation files.
+
+## 11.3 System Design Artifact Register
+
+| ID | Design Artifact | Purpose | Related Categories | Status |
+|---|---|---|---|---|
+| SD-001 | System Architecture Diagram | Frontend, backend, database and communication boundaries | FR, NFR, EIR, SC | Planned |
+| SD-002 | System Context Diagram | System boundary, external actors and information exchange | FR, EIR | Planned |
+| SD-003 | Use Case Diagram | Farmer, distributor, retailer, consumer and administrator interactions | FR, BR | Planned |
+| SD-004 | Use Case Specifications | Actors, preconditions, main flows, alternative flows and postconditions | FR, BR | Planned |
+| SD-005 | DFD Level 0 | Major processes, external entities and data stores | FR, DR | Planned |
+| SD-006 | DFD Level 1 | Detailed authentication, batch, custody and traceability processes | FR, DR, BR | Planned |
+| SD-007 | Entity Relationship Diagram | Logical entities, relationships and cardinalities | DR, BR | Planned |
+| SD-008 | Database Schema | Tables, columns, keys, constraints and indexes | DR, SEC, SC | Planned |
+| SD-009 | Data Dictionary | Attribute definitions, types, validation and sensitivity | DR, SEC | Planned |
+| SD-010 | Class Diagram | Application domain classes, services and relationships | FR, DR | Planned |
+| SD-011 | Authentication Sequence Diagram | Login, password verification, JWT issuance and authorization | FR, SEC | Planned |
+| SD-012 | Batch Registration Sequence Diagram | Batch validation, creation and initial custody event | FR, DR, BR | Planned |
+| SD-013 | Custody Transfer Sequence Diagram | Transfer initiation, acceptance, rejection and atomic updates | FR, DR, BR | Planned |
+| SD-014 | QR Traceability Sequence Diagram | QR generation, scanning and public traceability retrieval | FR, EIR, SEC | Planned |
+| SD-015 | Hash-chain Verification Sequence Diagram | Event retrieval, hash recomputation and verification results | FR, DR, SEC | Planned |
+| SD-016 | Activity Diagrams | Role-specific workflows and decision points | FR, BR | Planned |
+| SD-017 | State Machine Diagrams | Batch custody, transfer status and availability transitions | FR, DR, BR | Planned |
+| SD-018 | Component Diagram | Frontend modules, backend services and database access components | FR, NFR, SC | Planned |
+| SD-019 | Deployment Diagram | Client devices, hosting environments and database infrastructure | NFR, EIR, SC, DEP | Planned |
+| SD-020 | Hash-chain Integrity Design | Canonical serialization, genesis hash, event linking and verification limitations | FR, DR, SEC | Planned |
+| SD-021 | Role-based Access Control Design | Role permissions, resource ownership and authorization boundaries | FR, SEC, BR | Planned |
+| SD-022 | REST API Design | Endpoints, request schemas, response schemas and status codes | FR, EIR, SEC | Planned |
+| SD-023 | User Interface Wireframes | Role dashboards, forms, QR scanning and public traceability screens | FR, EIR, NFR | Planned |
+| SD-024 | Security Architecture | Authentication, authorization, secure communication and data protection | SEC, NFR, SC | Planned |
+| SD-025 | Requirements-to-Design Mapping | Mapping individual requirements to design artifacts and verification evidence | FR, NFR, EIR, DR, SEC, BR, SC | Planned |
+
+## 11.4 Proposed Design File Locations
+
+| Reference | Proposed File Location |
+|---|---|
+| Design 001 | `docs/diagrams/architecture.md` |
+| Design 002 | `docs/diagrams/context.md` |
+| Design 003 | `docs/diagrams/use-case.md` |
+| Design 004 | `docs/diagrams/use-case-specifications.md` |
+| Design 005 | `docs/diagrams/dfd-level-0.md` |
+| Design 006 | `docs/diagrams/dfd-level-1.md` |
+| Design 007 | `docs/diagrams/erd.md` |
+| Design 008 | `docs/diagrams/database-schema.md` |
+| Design 009 | `docs/diagrams/data-dictionary.md` |
+| Design 010 | `docs/diagrams/class-diagram.md` |
+| Design 011 | `docs/diagrams/sequence-authentication.md` |
+| Design 012 | `docs/diagrams/sequence-batch.md` |
+| Design 013 | `docs/diagrams/sequence-custody.md` |
+| Design 014 | `docs/diagrams/sequence-qr.md` |
+| Design 015 | `docs/diagrams/sequence-integrity.md` |
+| Design 016 | `docs/diagrams/activity.md` |
+| Design 017 | `docs/diagrams/state-machine.md` |
+| Design 018 | `docs/diagrams/component.md` |
+| Design 019 | `docs/diagrams/deployment.md` |
+| Design 020 | `docs/diagrams/hash-chain.md` |
+| Design 021 | `docs/diagrams/rbac.md` |
+| Design 022 | `docs/API-Documentation.md` |
+| Design 023 | `docs/diagrams/wireframes.md` |
+| Design 024 | `docs/diagrams/security-architecture.md` |
+| Design 025 | `docs/Traceability-Matrix.md` |
+
+## 11.5 Architecture Design Principles
+
+- Separate presentation, business logic and persistence layers.
+- Enforce authorization on the backend.
+- Use documented REST API contracts.
+- Maintain relational database integrity.
+- Protect historical custody events from ordinary modification.
+- Apply secure configuration and least privilege.
+- Keep the design within the approved project scope.
+
+## 11.6 Requirements-to-Design Mapping
+
+Each applicable requirement shall be mapped to one or more design artifacts during detailed system design. Category-level references in the artifact register are preliminary and do not establish complete individual requirement coverage.
+
+The detailed mapping shall be maintained in docs/Traceability-Matrix.md.
+
+## 11.7 Design Consistency and Verification
+
+- Review design artifacts against the approved SRS.
+- Maintain consistent entity names and relationships.
+- Maintain consistent roles and authorization rules.
+- Verify workflow and state transitions.
+- Review API contracts against frontend and backend responsibilities.
+- Review database constraints against data requirements.
+- Review security controls against documented threats and limitations.
+- Record design changes and corresponding requirement revisions.
+
+## 11.8 Design Change Management
+
+Changes affecting approved requirements shall be documented through version-controlled updates. Related design artifacts, API documentation, test cases and traceability records shall be reviewed when affected requirements change.
+
+## 11.9 Design Completion Criteria
+
+A design artifact may be marked completed only after its actual content has been created, reviewed, committed and linked to the relevant requirements. Planned references alone do not establish design completion.
+
+## 11.10 System Design References Summary
+
+| Category | Count |
+
+|---|---:|
+
+| Planned system design artifacts | 25 |
+
+| Completed artifacts confirmed by this section | 0 |
+
+Detailed system design and diagram creation will be performed in the subsequent System Design phase.
 
 ---
