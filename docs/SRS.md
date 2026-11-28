@@ -11,7 +11,7 @@
 |---|---|
 | Project Name | FarmChain Trace |
 | Document Type | Software Requirements Specification |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Draft |
 | Created Date | 29 November 2026 |
 | Institution | Daffodil International University |
@@ -34,6 +34,7 @@
 | 0.4 | 29 November 2026 | Remaining functional requirements and functional requirements summary |
 | 0.5 | 29 November 2026 | Non-functional requirements and quality acceptance targets |
 | 0.6 | 29 November 2026 | External interface requirements and API communication conventions |
+| 0.7 | 29 November 2026 | Data requirements, logical data model and security requirements |
 
 ---
 
@@ -1436,5 +1437,605 @@ system design documentation.
 All mandatory external interface requirements
 shall be mapped to appropriate verification
 methods in the Requirements Traceability Matrix.
+
+---
+
+# 6. Data Requirements
+
+## 6.1 Overview
+
+FarmChain Trace shall maintain structured and
+persistent data to support agricultural batch
+registration, custody transfers, movement tracking,
+product availability, public traceability,
+user administration, and integrity verification.
+
+PostgreSQL shall serve as the primary relational
+database management system.
+
+Each data requirement is assigned a unique
+identifier using the DR prefix.
+
+## 6.2 Logical Data Entities
+
+The proposed logical data model consists of
+the following primary entities.
+
+| Entity | Purpose |
+|---|---|
+| Users | Stores authorized system accounts and roles |
+| Batches | Stores agricultural batch information |
+| CustodyTransfers | Stores custody transfer requests and decisions |
+| CustodyLogs | Stores chronological hash-linked custody events |
+| AuditLogs | Stores administrative and security-related activities |
+
+CustodyTransfers and AuditLogs are supporting
+entities introduced to satisfy the previously
+defined functional and security requirements.
+
+The final physical database schema shall be
+documented in the system design and database
+migration files.
+
+## 6.3 User Data Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| DR-001 | Each user account shall have a unique user identifier. | Must |
+| DR-002 | Each user account shall contain a name and email address. | Must |
+| DR-003 | User email addresses shall be unique after normalization. | Must |
+| DR-004 | User passwords shall be stored only as secure password hashes. | Must |
+| DR-005 | Each user account shall have one authorized operational role. | Must |
+| DR-006 | Supported account roles shall include Farmer, Distributor, Retailer, and Administrator. | Must |
+| DR-007 | Each user account shall contain an account activation status. | Must |
+| DR-008 | User records shall contain creation and update timestamps. | Must |
+| DR-009 | User identifiers referenced by historical records shall remain stable. | Must |
+| DR-010 | Account deactivation shall preserve existing historical references. | Must |
+
+### 6.3.1 Proposed User Attributes
+
+| Attribute | Proposed Data Type | Constraint |
+|---|---|---|
+| user_id | UUID | Primary key |
+| full_name | VARCHAR(150) | Not null |
+| email | VARCHAR(254) | Unique, not null |
+| password_hash | TEXT | Not null |
+| role | VARCHAR(20) | Valid role |
+| is_active | BOOLEAN | Not null |
+| created_at | TIMESTAMPTZ | Not null |
+| updated_at | TIMESTAMPTZ | Not null |
+
+Public consumers shall not require stored user
+accounts for traceability access.
+
+## 6.4 Batch Data Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| DR-011 | Each agricultural batch shall have a unique internal identifier. | Must |
+| DR-012 | Each batch shall have a unique public traceability identifier. | Must |
+| DR-013 | Each batch shall contain a product name. | Must |
+| DR-014 | Each batch shall contain a positive quantity. | Must |
+| DR-015 | Each batch shall contain a valid measurement unit. | Must |
+| DR-016 | Each batch shall contain a valid harvest date. | Must |
+| DR-017 | Each batch shall contain origin information. | Must |
+| DR-018 | Each batch shall reference its registering farmer. | Must |
+| DR-019 | Each batch shall reference its current custodian. | Must |
+| DR-020 | Each batch shall maintain its current product availability status. | Must |
+| DR-021 | Each batch shall contain creation and update timestamps. | Must |
+| DR-022 | Each batch shall maintain its latest custody event hash. | Must |
+| DR-023 | Each batch shall maintain its expected custody event count. | Must |
+| DR-024 | Batch creation shall establish the initial custody event and verification reference atomically. | Must |
+| DR-025 | Batch identifiers shall remain unchanged throughout the batch lifecycle. | Must |
+
+### 6.4.1 Proposed Batch Attributes
+
+| Attribute | Proposed Data Type | Constraint |
+|---|---|---|
+| batch_id | UUID | Primary key |
+| public_id | UUID | Unique, not null |
+| product_name | VARCHAR(150) | Not null |
+| quantity | NUMERIC(12,3) | Greater than zero |
+| unit | VARCHAR(30) | Not null |
+| harvest_date | DATE | Not null |
+| origin | VARCHAR(255) | Not null |
+| farmer_id | UUID | Foreign key |
+| current_custodian_id | UUID | Foreign key |
+| availability_status | VARCHAR(20) | Valid status |
+| latest_event_hash | CHAR(64) | Valid SHA-256 hash |
+| event_count | INTEGER | Positive integer |
+| created_at | TIMESTAMPTZ | Not null |
+| updated_at | TIMESTAMPTZ | Not null |
+
+The public identifier shall be generated using
+a suitable random identifier generation mechanism.
+
+Before retailer custody is established, product
+availability shall not be presented as available
+for retail purchase.
+
+## 6.5 Custody Transfer Data Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| DR-026 | Each custody transfer request shall have a unique identifier. | Must |
+| DR-027 | Each transfer request shall reference an existing batch. | Must |
+| DR-028 | Each transfer request shall reference the initiating custodian. | Must |
+| DR-029 | Each transfer request shall reference the intended recipient. | Must |
+| DR-030 | Each transfer request shall maintain a valid transfer status. | Must |
+| DR-031 | Supported transfer statuses shall include Pending, Accepted, and Rejected. | Must |
+| DR-032 | Each transfer request shall record its initiation timestamp. | Must |
+| DR-033 | Completed transfer requests shall record their decision timestamp. | Must |
+| DR-034 | Each batch shall have no more than one pending transfer request at a time. | Must |
+| DR-035 | Transfer initiation shall not immediately change the current custodian. | Must |
+| DR-036 | Accepted transfers shall update custody and create the corresponding custody event atomically. | Must |
+| DR-037 | Rejected transfers shall preserve the existing custodian. | Must |
+
+### 6.5.1 Proposed Custody Transfer Attributes
+
+| Attribute | Proposed Data Type | Constraint |
+|---|---|---|
+| transfer_id | UUID | Primary key |
+| batch_id | UUID | Foreign key |
+| sender_id | UUID | Foreign key |
+| recipient_id | UUID | Foreign key |
+| status | VARCHAR(20) | Valid transfer status |
+| requested_at | TIMESTAMPTZ | Not null |
+| decided_at | TIMESTAMPTZ | Nullable while pending |
+
+Transfer status transitions shall follow the
+approved custody transfer business rules.
+
+## 6.6 Custody Log Data Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| DR-038 | Each custody event shall have a unique identifier. | Must |
+| DR-039 | Each custody event shall reference an existing batch. | Must |
+| DR-040 | Each custody event shall contain a positive sequence number. | Must |
+| DR-041 | Event sequence numbers shall be unique within each batch. | Must |
+| DR-042 | Each custody event shall contain a valid event type. | Must |
+| DR-043 | Each custody event shall identify the responsible system user. | Must |
+| DR-044 | Custody transfer events shall identify the previous and new custodians. | Must |
+| DR-045 | Movement events shall contain the required location information. | Must |
+| DR-046 | Each custody event shall contain a server-generated event timestamp. | Must |
+| DR-047 | Each custody event shall contain its previous event hash. | Must |
+| DR-048 | Each custody event shall contain its calculated SHA-256 hash. | Must |
+| DR-049 | Event-specific data shall follow documented validation and serialization rules. | Must |
+| DR-050 | Accepted transfer events shall reference the corresponding transfer request. | Must |
+| DR-051 | Historical custody events shall not be modified through ordinary application operations. | Must |
+| DR-052 | Historical custody events shall not be deleted through ordinary application operations. | Must |
+
+### 6.6.1 Proposed Custody Log Attributes
+
+| Attribute | Proposed Data Type | Constraint |
+|---|---|---|
+| log_id | UUID | Primary key |
+| batch_id | UUID | Foreign key |
+| sequence_number | INTEGER | Positive integer |
+| event_type | VARCHAR(30) | Valid event type |
+| actor_id | UUID | Foreign key |
+| previous_custodian_id | UUID | Nullable for genesis event |
+| new_custodian_id | UUID | Foreign key where applicable |
+| transfer_id | UUID | Nullable foreign key |
+| event_data | JSONB | Valid event-specific structure |
+| event_timestamp | TIMESTAMPTZ | Not null |
+| previous_hash | CHAR(64) | Valid hash or genesis value |
+| current_hash | CHAR(64) | Valid SHA-256 hash |
+
+### 6.6.2 Proposed Custody Event Types
+
+| Event Type | Description |
+|---|---|
+| BATCH_CREATED | Initial batch registration and custody assignment |
+| TRANSFER_ACCEPTED | Accepted transfer of custody |
+| MOVEMENT_RECORDED | Recorded distributor movement or location |
+
+Availability updates shall be stored in the
+batch record. If availability updates are included
+in the custody history, their event structure and
+hashing rules shall be explicitly defined during
+system design.
+
+## 6.7 Audit Log Data Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| DR-053 | Each persistent audit record shall have a unique identifier. | Must |
+| DR-054 | Audit records shall identify the responsible actor when available. | Must |
+| DR-055 | Audit records shall identify the recorded action. | Must |
+| DR-056 | Audit records shall identify the affected resource where applicable. | Must |
+| DR-057 | Audit records shall contain a server-generated timestamp. | Must |
+| DR-058 | Audit records shall contain an appropriate action outcome. | Must |
+| DR-059 | Audit records shall not contain plaintext passwords or complete authentication tokens. | Must |
+| DR-060 | Audit records shall be accessible only through authorized administrative or operational mechanisms. | Must |
+
+### 6.7.1 Proposed Audit Log Attributes
+
+| Attribute | Proposed Data Type | Constraint |
+|---|---|---|
+| audit_id | UUID | Primary key |
+| actor_id | UUID | Nullable foreign key |
+| action | VARCHAR(100) | Not null |
+| resource_type | VARCHAR(50) | Nullable |
+| resource_id | UUID | Nullable |
+| outcome | VARCHAR(30) | Not null |
+| details | JSONB | Sanitized metadata |
+| created_at | TIMESTAMPTZ | Not null |
+
+## 6.8 Data Relationship Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| DR-061 | One farmer may register multiple agricultural batches. | Must |
+| DR-062 | Each batch shall reference exactly one registering farmer. | Must |
+| DR-063 | One authorized custodian may hold multiple batches. | Must |
+| DR-064 | Each batch shall have exactly one current custodian. | Must |
+| DR-065 | One batch may have multiple custody transfer requests. | Must |
+| DR-066 | Each custody transfer request shall belong to exactly one batch. | Must |
+| DR-067 | One batch shall have one or more custody events after successful registration. | Must |
+| DR-068 | Each custody event shall belong to exactly one batch. | Must |
+| DR-069 | One user may be associated with multiple custody events and audit records. | Must |
+| DR-070 | Each accepted transfer shall correspond to exactly one accepted transfer custody event. | Must |
+
+### 6.8.1 Logical Relationship Summary
+
+| Parent Entity | Child Entity | Cardinality |
+|---|---|---|
+| Users | Batches as farmer | One-to-many |
+| Users | Batches as current custodian | One-to-many |
+| Users | CustodyTransfers as sender | One-to-many |
+| Users | CustodyTransfers as recipient | One-to-many |
+| Batches | CustodyTransfers | One-to-many |
+| Batches | CustodyLogs | One-to-many |
+| Users | CustodyLogs as actor | One-to-many |
+| CustodyTransfers | CustodyLogs | One-to-zero-or-one |
+| Users | AuditLogs | One-to-many |
+
+The detailed Entity Relationship Diagram shall
+represent these relationships, role restrictions,
+optional references, and cardinalities.
+
+## 6.9 Data Validation Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| DR-071 | Mandatory data fields shall reject missing values. | Must |
+| DR-072 | Text fields shall enforce documented length limits. | Must |
+| DR-073 | Email addresses shall undergo format validation and normalization. | Must |
+| DR-074 | Batch quantities shall reject zero and negative values. | Must |
+| DR-075 | Batch quantities shall conform to the supported numeric precision. | Must |
+| DR-076 | Harvest dates shall reject invalid calendar dates and future dates. | Must |
+| DR-077 | Measurement units shall conform to the supported unit definitions. | Must |
+| DR-078 | Role values shall conform to the authorized role definitions. | Must |
+| DR-079 | Transfer statuses shall conform to the authorized status definitions. | Must |
+| DR-080 | Availability statuses shall conform to the authorized status definitions. | Must |
+| DR-081 | Referenced identifiers shall correspond to valid records where required. | Must |
+| DR-082 | Event-specific data shall be validated before custody event creation. | Must |
+| DR-083 | Hash values shall conform to the documented SHA-256 representation. | Must |
+| DR-084 | Server-side validation shall remain mandatory regardless of frontend validation. | Must |
+
+## 6.10 Database Integrity Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| DR-085 | Each primary database entity shall have a primary key. | Must |
+| DR-086 | Required entity relationships shall enforce foreign key constraints. | Must |
+| DR-087 | Mandatory attributes shall enforce appropriate nullability constraints. | Must |
+| DR-088 | Unique account and public traceability identifiers shall enforce uniqueness constraints. | Must |
+| DR-089 | Batch quantity constraints shall prevent invalid stored quantities. | Must |
+| DR-090 | Role and status attributes shall enforce valid stored values. | Must |
+| DR-091 | Batch and event sequence combinations shall enforce uniqueness. | Must |
+| DR-092 | Pending transfer uniqueness shall be enforced using an appropriate database constraint. | Must |
+| DR-093 | Accepted transfer event references shall prevent duplicate custody events for the same transfer. | Must |
+| DR-094 | Custody-changing operations shall use concurrency-safe database transactions. | Must |
+| DR-095 | Failed transactions shall roll back incomplete state changes. | Must |
+| DR-096 | Referenced historical records shall be protected against unintended cascading deletion. | Must |
+| DR-097 | Database indexes shall support frequently used retrieval and filtering operations. | Must |
+| DR-098 | Database schema changes shall be maintained through version-controlled migration files. | Must |
+
+## 6.11 Data Lifecycle and Retention Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| DR-099 | Batch records shall remain traceable throughout the supported batch lifecycle. | Must |
+| DR-100 | Account deactivation shall preserve required historical data relationships. | Must |
+| DR-101 | Completed transfer records shall remain available for authorized historical review. | Must |
+| DR-102 | Historical custody records shall be retained throughout the project demonstration lifecycle. | Must |
+| DR-103 | Audit records shall follow a documented retention policy. | Must |
+| DR-104 | Data retention policies shall consider privacy and operational requirements. | Must |
+| DR-105 | Data backup and recovery procedures shall be documented. | Must |
+| DR-106 | Backup restoration shall preserve required entity relationships and custody verification references. | Must |
+| DR-107 | Data recovery procedures shall include post-restoration integrity verification. | Must |
+| DR-108 | Public traceability responses shall expose only approved public attributes. | Must |
+
+Production retention periods shall be determined
+before any deployment involving real operational
+or personal data.
+
+## 6.12 Data Representation Conventions
+
+The following conventions are proposed for
+consistent implementation across the system.
+
+| Data Category | Convention |
+|---|---|
+| Internal identifiers | UUID |
+| Public traceability identifiers | Random UUID |
+| Date-only values | ISO 8601 date format |
+| Event timestamps | UTC with timezone-aware storage |
+| API timestamps | ISO 8601 representation |
+| Quantities | Fixed-precision decimal values |
+| Password storage | bcrypt password hash |
+| Integrity hashes | Lowercase hexadecimal SHA-256 |
+| Genesis previous hash | 64 hexadecimal zero characters |
+| Structured event data | Validated JSON |
+| Database schema | Version-controlled PostgreSQL migrations |
+
+The canonical hash serialization specification
+shall define field ordering, null representation,
+numeric representation, timestamp normalization,
+character encoding, and event data ordering.
+
+## 6.13 Data Requirements Summary
+
+| Category | Identifier Range | Count |
+|---|---|---|
+| User Data | DR-001 to DR-010 | 10 |
+| Batch Data | DR-011 to DR-025 | 15 |
+| Custody Transfer Data | DR-026 to DR-037 | 12 |
+| Custody Log Data | DR-038 to DR-052 | 15 |
+| Audit Log Data | DR-053 to DR-060 | 8 |
+| Data Relationships | DR-061 to DR-070 | 10 |
+| Data Validation | DR-071 to DR-084 | 14 |
+| Database Integrity | DR-085 to DR-098 | 14 |
+| Data Lifecycle and Retention | DR-099 to DR-108 | 10 |
+| Total | DR-001 to DR-108 | 108 |
+
+All mandatory data requirements shall be mapped
+to database design components, implementation
+modules, and appropriate verification methods.
+
+The proposed attributes and data types shall
+undergo technical review before the physical
+database schema is finalized.
+
+---
+
+# 7. Security Requirements
+
+## 7.1 Overview
+
+FarmChain Trace shall protect accounts, batches, custody records, administrative operations and public traceability. Backend and database controls are mandatory; frontend restrictions alone are insufficient. Security requirements use the SEC prefix.
+
+## 7.2 Authentication Security
+
+| ID | Requirement | Priority |
+|---|---|---|
+| SEC-001 | The system shall require authentication for protected functionality. | Must |
+| SEC-002 | The system shall validate credentials against authorized accounts. | Must |
+| SEC-003 | The system shall reject inactive accounts at login. | Must |
+| SEC-004 | The system shall return generic authentication errors. | Must |
+| SEC-005 | The system shall avoid disclosing whether an account exists. | Must |
+| SEC-006 | The system shall rate-limit login endpoints. | Must |
+| SEC-007 | The system shall log authentication failures without credentials. | Must |
+| SEC-008 | The system shall transmit credentials over HTTPS in production. | Must |
+| SEC-009 | The system shall validate authentication server-side for protected requests. | Must |
+| SEC-010 | The system shall allow unauthenticated public traceability access. | Must |
+
+## 7.3 Password Security
+
+| ID | Requirement | Priority |
+|---|---|---|
+| SEC-011 | The system shall never store plaintext passwords. | Must |
+| SEC-012 | The system shall hash passwords using bcrypt. | Must |
+| SEC-013 | The system shall use a bcrypt work factor of at least 10. | Must |
+| SEC-014 | The system shall use independently generated salts. | Must |
+| SEC-015 | The system shall use supported bcrypt password verification. | Must |
+| SEC-016 | The system shall exclude password hashes from API responses. | Must |
+| SEC-017 | The system shall exclude passwords from application and audit logs. | Must |
+| SEC-018 | The system shall enforce the documented password policy at account creation. | Must |
+| SEC-019 | The system shall mask password inputs by default. | Must |
+| SEC-020 | The system shall reject passwords exceeding bcrypt's supported byte limit without truncation. | Must |
+
+### 7.3.1 Proposed Password Policy
+
+Minimum length: 12 characters. Maximum: 72 UTF-8 bytes for direct bcrypt hashing. Minimum work factor: 10; review against deployment performance.
+
+## 7.4 JWT and Session Security
+
+| ID | Requirement | Priority |
+|---|---|---|
+| SEC-021 | The system shall use signed JSON Web Tokens. | Must |
+| SEC-022 | The system shall store signing credentials outside source code. | Must |
+| SEC-023 | The system shall verify token signatures. | Must |
+| SEC-024 | The system shall enforce the configured signing algorithm. | Must |
+| SEC-025 | The system shall reject unsigned or improperly signed tokens. | Must |
+| SEC-026 | The system shall include token expiration times. | Must |
+| SEC-027 | The system shall reject expired tokens. | Must |
+| SEC-028 | The system shall validate required claims and expected values. | Must |
+| SEC-029 | The system shall exclude passwords and sensitive personal information from token payloads. | Must |
+| SEC-030 | The system shall verify current account activation on protected requests. | Must |
+| SEC-031 | The system shall use trusted server-side role information for authorization. | Must |
+| SEC-032 | The system shall exclude tokens from logs and public URLs. | Must |
+| SEC-033 | The system shall remove client authentication state at logout. | Must |
+| SEC-034 | The system shall address relevant XSS and CSRF risks in token storage design. | Must |
+| SEC-035 | The system shall require reauthentication after invalid or expired sessions. | Must |
+
+### 7.4.1 Proposed JWT Configuration
+
+HS256 with a cryptographically random secret of at least 256 bits; 30-minute access tokens; required claims: sub, iat, exp, iss, aud. Final token storage and transport remain subject to design review. Client logout alone does not revoke issued tokens; account deactivation must block subsequent protected requests.
+
+## 7.5 Authorization and Access Control
+
+| ID | Requirement | Priority |
+|---|---|---|
+| SEC-036 | The system shall enforce backend role-based access control. | Must |
+| SEC-037 | The system shall deny protected requests lacking required authorization. | Must |
+| SEC-038 | The system shall check authorization independently of frontend navigation. | Must |
+| SEC-039 | The system shall restrict farmer access according to ownership and custody relationships. | Must |
+| SEC-040 | The system shall restrict distributor custody operations to authorized batches. | Must |
+| SEC-041 | The system shall restrict retailer availability and QR operations to authorized batches. | Must |
+| SEC-042 | The system shall allow only the current authorized custodian to initiate transfers. | Must |
+| SEC-043 | The system shall allow only the intended authorized recipient to decide pending transfers. | Must |
+| SEC-044 | The system shall require administrator authorization for administrative operations. | Must |
+| SEC-045 | The system shall prevent ordinary users from modifying their own roles. | Must |
+| SEC-046 | The system shall prevent public consumers from performing protected state changes. | Must |
+| SEC-047 | The system shall check resource authorization independently of resource identifiers. | Must |
+| SEC-048 | The system shall prevent unauthorized disclosure of restricted resource information. | Must |
+| SEC-049 | The system shall prevent ordinary custody history edits or deletion even by administrators. | Must |
+| SEC-050 | The system shall prevent unauthorized state changes on authorization failure. | Must |
+
+## 7.6 API and Input Security
+
+| ID | Requirement | Priority |
+|---|---|---|
+| SEC-051 | The system shall validate external input server-side. | Must |
+| SEC-052 | The system shall enforce documented request field types and constraints. | Must |
+| SEC-053 | The system shall use parameterized queries or equivalent safe query mechanisms. | Must |
+| SEC-054 | The system shall escape user-supplied content appropriately when rendering. | Must |
+| SEC-055 | The system shall enforce appropriate request body size limits. | Must |
+| SEC-056 | The system shall reject unsupported request content types where applicable. | Must |
+| SEC-057 | The system shall reject unauthorized attribute modifications. | Must |
+| SEC-058 | The system shall exclude stack traces and sensitive configuration from API errors. | Must |
+| SEC-059 | The system shall restrict production CORS origins where applicable. | Must |
+| SEC-060 | The system shall configure appropriate security-related HTTP headers. | Must |
+| SEC-061 | The system shall implement CSRF protection if cookie authentication is selected. | Must |
+| SEC-062 | The system shall apply appropriate abuse prevention and limits to public endpoints. | Must |
+| SEC-063 | The system shall validate decoded QR content against trusted origins and traceability URL formats. | Must |
+| SEC-064 | The system shall reject arbitrary client-controlled custody hashes and sequence numbers. | Must |
+| SEC-065 | The system shall prevent unauthorized database changes on security validation failure. | Must |
+
+## 7.7 Database Security
+
+| ID | Requirement | Priority |
+|---|---|---|
+| SEC-066 | The system shall exclude database credentials from Git. | Must |
+| SEC-067 | The system shall apply least privilege to runtime database accounts. | Must |
+| SEC-068 | The system shall never expose database credentials to the frontend. | Must |
+| SEC-069 | The system shall restrict database access to authorized components. | Must |
+| SEC-070 | The system shall use secure database transport as required by deployment architecture. | Must |
+| SEC-071 | The system shall avoid unnecessary public database exposure. | Must |
+| SEC-072 | The system shall separate migration and runtime privileges where supported. | Must |
+| SEC-073 | The system shall enforce database relationship and uniqueness constraints. | Must |
+| SEC-074 | The system shall use atomic transactions for custody changes. | Must |
+| SEC-075 | The system shall protect database backups from unauthorized access. | Must |
+
+## 7.8 Custody History and Hash-chain Security
+
+| ID | Requirement | Priority |
+|---|---|---|
+| SEC-076 | The system shall generate custody hashes in trusted backend logic. | Must |
+| SEC-077 | The system shall use SHA-256 for custody event hashes. | Must |
+| SEC-078 | The system shall follow documented canonical serialization rules. | Must |
+| SEC-079 | The system shall link non-genesis events to the preceding event hash. | Must |
+| SEC-080 | The system shall use the predefined genesis previous hash. | Must |
+| SEC-081 | The system shall assign event sequences in trusted backend logic. | Must |
+| SEC-082 | The system shall prevent conflicting concurrent sequence assignments. | Must |
+| SEC-083 | The system shall atomically create events and update verification references. | Must |
+| SEC-084 | The system shall protect historical events from ordinary application modification. | Must |
+| SEC-085 | The system shall protect historical events from ordinary application deletion. | Must |
+| SEC-086 | The system shall recompute stored event hashes during verification. | Must |
+| SEC-087 | The system shall validate sequence continuity and previous hash references. | Must |
+| SEC-088 | The system shall compare final hash and event count with the maintained batch reference. | Must |
+| SEC-089 | The system shall report detected inconsistencies as integrity failures. | Must |
+| SEC-090 | The system shall never report verification errors as successful verification. | Must |
+| SEC-091 | The system shall keep integrity verification read-only. | Must |
+| SEC-092 | The system shall restrict detailed diagnostics to authorized users. | Must |
+| SEC-093 | The system shall exclude sensitive internal details from public integrity results. | Must |
+| SEC-094 | The system shall avoid representing integrity verification as proof of physical authenticity. | Must |
+| SEC-095 | The system shall document centralized hash-chain limitations. | Must |
+
+### 7.8.1 Hash-chain Security Limitations
+
+The centralized hash chain is tamper-evident, not tamper-proof. A privileged attacker rewriting both the chain and verification reference may evade detection. Verification does not establish physical authenticity or truthfulness of submitted data.
+
+## 7.9 Privacy and Public Data Protection
+
+| ID | Requirement | Priority |
+|---|---|---|
+| SEC-096 | The system shall expose only approved public attributes. | Must |
+| SEC-097 | The system shall exclude password hashes and credentials from public responses. | Must |
+| SEC-098 | The system shall exclude private email addresses from public responses. | Must |
+| SEC-099 | The system shall exclude internal administrative and audit information from public responses. | Must |
+| SEC-100 | The system shall collect personal information only when necessary. | Must |
+| SEC-101 | The system shall restrict protected account information to authorized operations. | Must |
+| SEC-102 | The system shall exclude embedded personal information from public identifiers. | Must |
+| SEC-103 | The system shall exclude credentials and private account information from QR codes. | Must |
+| SEC-104 | The system shall avoid unnecessary personal information in logs. | Must |
+| SEC-105 | The system shall consider privacy in retention and disposal procedures. | Must |
+
+### 7.9.1 Proposed Public Data Exposure Policy
+
+Use an explicit allowlist: public identifier, product name, quantity and unit, harvest date, approved origin, approved event types and locations, event timestamps, availability and simplified integrity result. Exclude internal account identifiers, private emails, password hashes, tokens, database credentials and audit records.
+
+## 7.10 Secure Communication and Configuration
+
+| ID | Requirement | Priority |
+|---|---|---|
+| SEC-106 | The system shall use HTTPS for production application communication. | Must |
+| SEC-107 | The system shall supply sensitive configuration through secure environment variables or secret management. | Must |
+| SEC-108 | The system shall exclude environment files containing real credentials from version control. | Must |
+| SEC-109 | The system shall use placeholders in example environment files. | Must |
+| SEC-110 | The system shall separate development and production configuration. | Must |
+| SEC-111 | The system shall disable unnecessary production debugging. | Must |
+| SEC-112 | The system shall exclude secrets from public frontend bundles. | Must |
+| SEC-113 | The system shall document procedures for replacing compromised secrets. | Must |
+| SEC-114 | The system shall use supported runtime and dependency versions in production. | Must |
+| SEC-115 | The system shall review known relevant dependency vulnerabilities before deployment. | Must |
+
+## 7.11 Security Logging and Monitoring
+
+| ID | Requirement | Priority |
+|---|---|---|
+| SEC-116 | The system shall record authentication failures using sanitized logs. | Must |
+| SEC-117 | The system shall record administrative account creation and activation changes. | Must |
+| SEC-118 | The system shall record security-relevant authorization failures where appropriate. | Must |
+| SEC-119 | The system shall include timestamps and relevant action context in security records. | Must |
+| SEC-120 | The system shall exclude plaintext passwords and complete tokens from security logs. | Must |
+| SEC-121 | The system shall protect persistent audit records from unauthorized access. | Must |
+| SEC-122 | The system shall record detected custody integrity failures for authorized review. | Must |
+| SEC-123 | The system shall record unexpected security errors without exposing sensitive information. | Must |
+| SEC-124 | The system shall follow documented operational and privacy retention policies for logs. | Must |
+| SEC-125 | The system shall document security incident handling before final deployment. | Must |
+
+## 7.12 Security Verification Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| SEC-126 | The system shall test valid and invalid login scenarios. | Must |
+| SEC-127 | The system shall test inactive account rejection. | Must |
+| SEC-128 | The system shall test invalid JWT signatures and expired token rejection. | Must |
+| SEC-129 | The system shall test role-based endpoint restrictions. | Must |
+| SEC-130 | The system shall test unauthorized resource access rejection. | Must |
+| SEC-131 | The system shall test rejection of unauthorized custody transfers. | Must |
+| SEC-132 | The system shall test malformed and invalid request rejection. | Must |
+| SEC-133 | The system shall test detection of modified custody event data. | Must |
+| SEC-134 | The system shall test detection of missing or inconsistent custody events. | Must |
+| SEC-135 | The system shall test that public APIs do not disclose restricted account information. | Must |
+| SEC-136 | The system shall review configuration to verify real secrets are excluded from version control. | Must |
+| SEC-137 | The system shall use authorized test environments and synthetic test data for security tests. | Must |
+| SEC-138 | The system shall resolve critical security defects before final acceptance. | Must |
+| SEC-139 | The system shall record security test outcomes in project test documentation. | Must |
+| SEC-140 | The system shall map mandatory security requirements to verification methods in the traceability matrix. | Must |
+
+## 7.13 Security Requirements Summary
+
+| Category | Identifier Range | Count |
+|---|---|---|
+| Authentication Security | SEC-001 to SEC-010 | 10 |
+| Password Security | SEC-011 to SEC-020 | 10 |
+| JWT and Session Security | SEC-021 to SEC-035 | 15 |
+| Authorization and Access Control | SEC-036 to SEC-050 | 15 |
+| API and Input Security | SEC-051 to SEC-065 | 15 |
+| Database Security | SEC-066 to SEC-075 | 10 |
+| Custody History and Hash-chain Security | SEC-076 to SEC-095 | 20 |
+| Privacy and Public Data Protection | SEC-096 to SEC-105 | 10 |
+| Secure Communication and Configuration | SEC-106 to SEC-115 | 10 |
+| Security Logging and Monitoring | SEC-116 to SEC-125 | 10 |
+| Security Verification Requirements | SEC-126 to SEC-140 | 15 |
+| Total | SEC-001 to SEC-140 | 140 |
+
+Proposed security configurations require technical review. Documented requirements are not evidence of implemented or tested controls.
 
 ---
