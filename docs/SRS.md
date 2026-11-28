@@ -11,7 +11,7 @@
 |---|---|
 | Project Name | FarmChain Trace |
 | Document Type | Software Requirements Specification |
-| Version | 0.5 |
+| Version | 0.6 |
 | Status | Draft |
 | Created Date | 29 November 2026 |
 | Institution | Daffodil International University |
@@ -33,6 +33,7 @@
 | 0.3 | 29 November 2026 | Functional requirements for authentication, farmer module and custody transfers |
 | 0.4 | 29 November 2026 | Remaining functional requirements and functional requirements summary |
 | 0.5 | 29 November 2026 | Non-functional requirements and quality acceptance targets |
+| 0.6 | 29 November 2026 | External interface requirements and API communication conventions |
 
 ---
 
@@ -1183,5 +1184,257 @@ criteria rather than measured system performance.
 All mandatory non-functional requirements shall
 be mapped to appropriate verification methods
 in the Requirements Traceability Matrix.
+
+---
+
+# 5. External Interface Requirements
+
+## 5.1 Overview
+
+This section defines the external interfaces required
+for interaction between users, client devices,
+application components, database services, and
+supporting software libraries.
+
+Each external interface requirement is assigned
+a unique identifier using the EIR prefix.
+
+## 5.2 User Interface Requirements
+
+### 5.2.1 General User Interface
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-001 | The application shall provide a responsive web-based graphical user interface. | Must |
+| EIR-002 | Authenticated users shall receive role-specific navigation menus. | Must |
+| EIR-003 | The interface shall provide consistent typography, colors, buttons, and form components. | Must |
+| EIR-004 | The interface shall display appropriate loading, success, error, and empty states. | Must |
+| EIR-005 | The application shall provide a consistent header and navigation structure. | Must |
+| EIR-006 | Unauthorized interface routes shall display an access-denied message or redirect users to an authorized page. | Must |
+
+### 5.2.2 Authentication Interface
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-007 | The login interface shall provide email and password input fields. | Must |
+| EIR-008 | Password input shall be masked by default. | Must |
+| EIR-009 | The login interface shall provide validation feedback for missing or invalid input. | Must |
+| EIR-010 | Successful authentication shall redirect users to their authorized dashboard. | Must |
+| EIR-011 | Authenticated interfaces shall provide a logout control. | Must |
+
+### 5.2.3 Farmer Interface
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-012 | The farmer dashboard shall display registered batches and relevant status summaries. | Must |
+| EIR-013 | The batch registration interface shall provide product name, quantity, unit, harvest date, and origin fields. | Must |
+| EIR-014 | The farmer interface shall provide batch details and custody history views. | Must |
+| EIR-015 | The farmer interface shall provide a custody transfer form with an authorized distributor selection control. | Must |
+| EIR-016 | The farmer interface shall display outgoing transfer statuses. | Must |
+
+### 5.2.4 Distributor Interface
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-017 | The distributor dashboard shall display incoming transfers and currently held batches. | Must |
+| EIR-018 | The distributor interface shall provide transfer acceptance and rejection controls. | Must |
+| EIR-019 | The movement recording interface shall provide appropriate location and movement information fields. | Must |
+| EIR-020 | The distributor interface shall provide a custody transfer form with an authorized retailer selection control. | Must |
+| EIR-021 | The distributor interface shall display batch details, custody history, and transfer statuses. | Must |
+
+### 5.2.5 Retailer Interface
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-022 | The retailer dashboard shall display incoming transfers and currently held batches. | Must |
+| EIR-023 | The retailer interface shall provide transfer acceptance and rejection controls. | Must |
+| EIR-024 | The retailer interface shall provide controls for updating product availability. | Must |
+| EIR-025 | The retailer interface shall provide QR code generation and preview functionality. | Must |
+| EIR-026 | The retailer interface shall provide a PNG QR code download control. | Must |
+
+### 5.2.6 Consumer Interface
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-027 | The consumer interface shall provide public traceability access without authentication. | Must |
+| EIR-028 | The consumer interface shall provide a browser-based QR scanning option. | Must |
+| EIR-029 | The consumer interface shall support direct access through a valid public traceability URL. | Must |
+| EIR-030 | The public traceability page shall display approved product and origin information. | Must |
+| EIR-031 | The public traceability page shall display custody events in chronological order. | Must |
+| EIR-032 | The public traceability page shall display product availability and integrity verification results. | Must |
+| EIR-033 | Invalid or unavailable traceability records shall display understandable error messages. | Must |
+
+### 5.2.7 Administrator Interface
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-034 | The administrator dashboard shall display relevant system-wide summary information. | Must |
+| EIR-035 | The administrator interface shall provide account creation and role assignment controls. | Must |
+| EIR-036 | The administrator interface shall provide account activation and deactivation controls. | Must |
+| EIR-037 | The administrator interface shall provide system-wide batch and custody history views. | Must |
+| EIR-038 | The administrator interface shall provide integrity verification controls and detailed verification results. | Must |
+| EIR-039 | The administrator interface shall not provide ordinary controls for modifying or deleting historical custody records. | Must |
+
+## 5.3 Hardware Interface Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-040 | The application shall support standard desktop, laptop, tablet, and smartphone input interfaces. | Must |
+| EIR-041 | Browser-based QR scanning shall support compatible device cameras through browser media APIs. | Must |
+| EIR-042 | Camera access shall require explicit browser permission. | Must |
+| EIR-043 | Camera denial or unavailability shall not prevent direct URL-based traceability access. | Must |
+| EIR-044 | Generated QR codes shall be suitable for printing using standard printing devices. | Must |
+
+The system shall not require dedicated barcode
+scanners, GPS tracking devices, IoT sensors,
+or specialized hardware.
+
+## 5.4 Software Interface Requirements
+
+### 5.4.1 Frontend and Backend Interface
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-045 | The React frontend shall communicate with the Express backend through documented REST API endpoints. | Must |
+| EIR-046 | Structured application request and response data shall use JSON unless another content type is required. | Must |
+| EIR-047 | The frontend shall obtain its backend API base URL from environment-specific configuration. | Must |
+| EIR-048 | Protected API requests shall include a valid authentication credential. | Must |
+| EIR-049 | The backend shall validate authentication credentials independently of frontend route protection. | Must |
+| EIR-050 | The frontend shall handle expired authentication sessions and unauthorized responses appropriately. | Must |
+
+### 5.4.2 Database Interface
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-051 | The Express backend shall communicate with PostgreSQL through a compatible database client or data access layer. | Must |
+| EIR-052 | Database connection settings shall be supplied through secure environment configuration. | Must |
+| EIR-053 | The frontend shall not establish direct connections to the PostgreSQL database. | Must |
+| EIR-054 | Operations requiring atomic consistency shall use database transactions. | Must |
+| EIR-055 | Database connections shall be managed through an appropriate connection management mechanism. | Must |
+
+### 5.4.3 Authentication and Integrity Libraries
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-056 | Password hashing and verification shall use a compatible bcrypt library. | Must |
+| EIR-057 | Authentication token generation and validation shall use a compatible JWT library. | Must |
+| EIR-058 | Custody event hashing shall use a supported SHA-256 implementation. | Must |
+| EIR-059 | Hash generation and verification shall use the same documented canonical serialization rules. | Must |
+
+### 5.4.4 QR Code Libraries
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-060 | QR code generation shall use the qrcode library or a compatible equivalent. | Must |
+| EIR-061 | Browser-based QR scanning shall use html5-qrcode or a compatible equivalent. | Must |
+| EIR-062 | Generated QR codes shall encode the public traceability URL associated with the selected batch. | Must |
+| EIR-063 | QR code scanning shall validate decoded content before initiating traceability navigation. | Must |
+
+## 5.5 Communication Interface Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-064 | The application shall use HTTP-based REST communication between the frontend and backend. | Must |
+| EIR-065 | Production frontend and backend communication shall use HTTPS. | Must |
+| EIR-066 | API requests and responses shall use appropriate HTTP methods and status codes. | Must |
+| EIR-067 | JSON requests shall specify the appropriate Content-Type header. | Must |
+| EIR-068 | Protected requests shall transmit JWT credentials using the documented authentication mechanism. | Must |
+| EIR-069 | Cross-origin requests shall be restricted to explicitly authorized application origins where applicable. | Must |
+| EIR-070 | Public traceability endpoints shall support read-only access without authentication. | Must |
+| EIR-071 | Database network communication shall use secure transport when required by the deployment environment. | Must |
+| EIR-072 | The application shall handle network failures and request timeouts without exposing sensitive information. | Must |
+
+## 5.6 API Interface Conventions
+
+### 5.6.1 HTTP Methods
+
+| Method | Intended Purpose |
+|---|---|
+| GET | Retrieve authorized or public information |
+| POST | Create records or initiate defined operations |
+| PATCH | Update permitted attributes or resource states |
+| DELETE | Reserved for explicitly authorized deletions where permitted |
+
+Historical custody records shall not be exposed
+through ordinary update or deletion endpoints.
+
+### 5.6.2 HTTP Status Codes
+
+| Status Code | Intended Meaning |
+|---|---|
+| 200 OK | Successful request |
+| 201 Created | Resource created successfully |
+| 400 Bad Request | Invalid request or input |
+| 401 Unauthorized | Missing or invalid authentication |
+| 403 Forbidden | Insufficient authorization |
+| 404 Not Found | Requested resource unavailable |
+| 409 Conflict | Conflicting resource state |
+| 429 Too Many Requests | Request rate limit exceeded |
+| 500 Internal Server Error | Unexpected server error |
+| 503 Service Unavailable | Required service temporarily unavailable |
+
+### 5.6.3 Proposed API Response Format
+
+Successful JSON response example:
+
+    {
+      "success": true,
+      "message": "Operation completed successfully",
+      "data": {}
+    }
+
+Error JSON response example:
+
+    {
+      "success": false,
+      "message": "Request could not be completed",
+      "error": {
+        "code": "VALIDATION_ERROR"
+      }
+    }
+
+These examples establish proposed response
+conventions. Endpoint-specific request and
+response schemas shall be documented in
+docs/API-Documentation.md.
+
+## 5.7 Interface Error Handling Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| EIR-073 | The frontend shall display understandable messages for invalid user input. | Must |
+| EIR-074 | The frontend shall handle authentication and authorization failures appropriately. | Must |
+| EIR-075 | The application shall provide appropriate feedback for conflicting custody transfer operations. | Must |
+| EIR-076 | The consumer interface shall handle invalid QR content and unavailable batch records. | Must |
+| EIR-077 | Camera permission errors shall provide an alternative traceability access method. | Must |
+| EIR-078 | Unexpected backend errors shall return sanitized error responses. | Must |
+| EIR-079 | Failed state-changing operations shall not be displayed as successful. | Must |
+| EIR-080 | The application shall distinguish integrity verification failures from service or communication errors. | Must |
+
+## 5.8 External Interface Requirements Summary
+
+| Interface Category | Identifier Range | Count |
+|---|---|---|
+| General User Interface | EIR-001 to EIR-006 | 6 |
+| Authentication Interface | EIR-007 to EIR-011 | 5 |
+| Farmer Interface | EIR-012 to EIR-016 | 5 |
+| Distributor Interface | EIR-017 to EIR-021 | 5 |
+| Retailer Interface | EIR-022 to EIR-026 | 5 |
+| Consumer Interface | EIR-027 to EIR-033 | 7 |
+| Administrator Interface | EIR-034 to EIR-039 | 6 |
+| Hardware Interface | EIR-040 to EIR-044 | 5 |
+| Software Interface | EIR-045 to EIR-063 | 19 |
+| Communication Interface | EIR-064 to EIR-072 | 9 |
+| Interface Error Handling | EIR-073 to EIR-080 | 8 |
+| Total | EIR-001 to EIR-080 | 80 |
+
+Detailed interface designs, API endpoint
+specifications, and user interface wireframes
+shall be maintained in the corresponding
+system design documentation.
+
+All mandatory external interface requirements
+shall be mapped to appropriate verification
+methods in the Requirements Traceability Matrix.
 
 ---
