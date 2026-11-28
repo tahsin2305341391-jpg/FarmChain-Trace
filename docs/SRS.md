@@ -11,7 +11,7 @@
 |---|---|
 | Project Name | FarmChain Trace |
 | Document Type | Software Requirements Specification |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | Draft |
 | Created Date | 29 November 2026 |
 | Institution | Daffodil International University |
@@ -32,6 +32,7 @@
 | 0.2 | 29 November 2026 | User classes, permissions, operating environment and system characteristics |
 | 0.3 | 29 November 2026 | Functional requirements for authentication, farmer module and custody transfers |
 | 0.4 | 29 November 2026 | Remaining functional requirements and functional requirements summary |
+| 0.5 | 29 November 2026 | Non-functional requirements and quality acceptance targets |
 
 ---
 
@@ -968,6 +969,219 @@ against the project scope before the SRS is finalized.
 
 Each mandatory requirement shall be mapped to
 appropriate implementation components and test cases
+in the Requirements Traceability Matrix.
+
+---
+
+# 4. Non-functional Requirements
+
+## 4.1 Overview
+
+Non-functional requirements define the quality
+attributes and operational expectations of
+FarmChain Trace.
+
+Each non-functional requirement is assigned a
+unique identifier using the NFR prefix.
+
+The specified quality targets shall be evaluated
+during system testing under documented conditions.
+
+## 4.2 Performance Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-001 | At least 95 percent of standard API requests shall complete within 2 seconds under the defined test workload. | Must |
+| NFR-002 | At least 95 percent of public traceability requests shall complete within 3 seconds for batches containing up to 100 custody events under the defined test workload. | Must |
+| NFR-003 | QR code generation shall complete within 3 seconds under normal test conditions. | Must |
+| NFR-004 | Integrity verification for a batch containing up to 100 custody events shall complete within 3 seconds under normal test conditions. | Must |
+| NFR-005 | Standard record listing endpoints shall support pagination. | Must |
+| NFR-006 | Frequently queried database fields shall be appropriately indexed. | Must |
+
+## 4.3 Scalability Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-007 | The system shall support at least 50 concurrent simulated users during controlled load testing. | Must |
+| NFR-008 | The database shall support at least 1000 registered batches and 10000 custody events during baseline testing. | Must |
+| NFR-009 | The system architecture shall allow application and database resources to be upgraded independently. | Should |
+| NFR-010 | The application shall avoid loading complete system-wide record collections into memory for standard listing operations. | Must |
+
+## 4.4 Security Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-011 | The deployed application shall use HTTPS for network communication. | Must |
+| NFR-012 | User passwords shall be stored using bcrypt password hashing with a documented cost factor of at least 10. | Must |
+| NFR-013 | Authentication tokens shall have a defined expiration period. | Must |
+| NFR-014 | Authentication signing secrets shall be stored outside the source code repository. | Must |
+| NFR-015 | Protected API endpoints shall enforce server-side authentication and authorization. | Must |
+| NFR-016 | Database operations involving user input shall use parameterized queries or equivalent safe query mechanisms. | Must |
+| NFR-017 | The system shall validate untrusted input on the server before processing it. | Must |
+| NFR-018 | Authentication endpoints shall implement rate limiting against repeated login attempts. | Must |
+| NFR-019 | Production error responses shall not expose stack traces, database credentials, or authentication secrets. | Must |
+| NFR-020 | Public traceability responses shall exclude private user account information. | Must |
+| NFR-021 | Application database permissions shall follow the principle of least privilege. | Must |
+| NFR-022 | Security-sensitive configuration values shall be managed through environment variables or secure deployment configuration. | Must |
+
+## 4.5 Reliability Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-023 | Failed batch registration transactions shall not leave partially created batch records. | Must |
+| NFR-024 | Failed custody transfer transactions shall not leave inconsistent ownership or custody history. | Must |
+| NFR-025 | Concurrent transfer acceptance requests shall not produce duplicate accepted transfers. | Must |
+| NFR-026 | The system shall preserve committed database records after a normal application restart. | Must |
+| NFR-027 | The system shall handle database connection failures without exposing sensitive information. | Must |
+| NFR-028 | Integrity verification errors shall not be reported as successful verification results. | Must |
+| NFR-029 | The system shall provide meaningful error responses for failed operations. | Must |
+
+## 4.6 Availability and Recovery Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-030 | The deployed application shall be accessible during scheduled project demonstrations. | Must |
+| NFR-031 | The system shall support database backup and restoration procedures. | Must |
+| NFR-032 | Database backups shall be created before destructive database maintenance or schema migration operations. | Must |
+| NFR-033 | The project team shall document and test at least one database restoration procedure before final submission. | Must |
+| NFR-034 | The application shall display an appropriate service error when required backend services are unavailable. | Must |
+
+## 4.7 Usability Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-035 | The system shall provide consistent navigation across authenticated dashboards. | Must |
+| NFR-036 | User interface labels shall clearly describe their associated actions. | Must |
+| NFR-037 | Mandatory form fields shall be visually identifiable. | Must |
+| NFR-038 | Invalid form submissions shall provide understandable validation messages. | Must |
+| NFR-039 | Successful operations shall provide visible confirmation. | Must |
+| NFR-040 | Irreversible or consequential administrative actions shall require user confirmation. | Must |
+| NFR-041 | The public traceability interface shall be understandable without prior knowledge of hash-chain technology. | Must |
+| NFR-042 | Integrity verification results shall use clear descriptive labels. | Must |
+| NFR-043 | The application shall provide responsive layouts for mobile and desktop devices. | Must |
+| NFR-044 | The system shall provide appropriate loading and empty-state indicators. | Should |
+
+## 4.8 Accessibility Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-045 | Standard interactive controls shall be accessible using keyboard navigation. | Must |
+| NFR-046 | Form controls shall have meaningful associated labels. | Must |
+| NFR-047 | Normal text shall meet a minimum contrast ratio of 4.5 to 1 where applicable. | Must |
+| NFR-048 | Status information shall not be communicated through color alone. | Must |
+| NFR-049 | Meaningful non-text interface content shall have appropriate accessible descriptions. | Must |
+| NFR-050 | Interactive controls shall provide visible keyboard focus indicators. | Must |
+
+## 4.9 Compatibility Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-051 | Core application functions shall be tested on current stable versions of Chrome, Firefox, Edge, and Safari. | Must |
+| NFR-052 | Public traceability pages shall support compatible Android and iOS mobile browsers. | Must |
+| NFR-053 | The interface shall support viewport widths from 360 pixels to 1920 pixels without unintended horizontal overflow on standard pages. | Must |
+| NFR-054 | Browser-based QR scanning shall provide an alternative traceability URL access method when camera access is unavailable. | Must |
+| NFR-055 | Frontend and backend components shall communicate through documented REST interfaces using JSON. | Must |
+
+## 4.10 Maintainability Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-056 | Frontend, backend, and database components shall be organized into separate project directories. | Must |
+| NFR-057 | Backend implementation shall separate routing, business logic, and database access responsibilities. | Must |
+| NFR-058 | Reusable frontend components shall be used for repeated interface elements. | Should |
+| NFR-059 | Database schema changes shall be maintained through version-controlled migration scripts or equivalent documented scripts. | Must |
+| NFR-060 | API endpoints shall be documented in the project API documentation. | Must |
+| NFR-061 | Environment configuration requirements shall be documented without exposing actual secrets. | Must |
+| NFR-062 | Source code changes shall be tracked using Git version control. | Must |
+| NFR-063 | Significant development activities shall be documented in the project journal. | Must |
+| NFR-064 | Critical business logic shall have corresponding automated or documented repeatable tests. | Must |
+
+## 4.11 Data Integrity Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-065 | The database shall enforce primary key uniqueness. | Must |
+| NFR-066 | Relevant relationships shall be protected using foreign key constraints. | Must |
+| NFR-067 | Mandatory database attributes shall enforce appropriate nullability constraints. | Must |
+| NFR-068 | Invalid quantities and unsupported status values shall be rejected. | Must |
+| NFR-069 | Custody event sequence numbers shall be unique within each batch. | Must |
+| NFR-070 | Custody event hashes shall use a consistent SHA-256 representation. | Must |
+| NFR-071 | System-generated timestamps shall use a consistent UTC-based representation. | Must |
+| NFR-072 | Historical custody records shall be protected against ordinary application-level updates and deletions. | Must |
+
+## 4.12 Privacy Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-073 | The system shall collect only account information required for its documented functions. | Must |
+| NFR-074 | Public responses shall expose only approved traceability fields. | Must |
+| NFR-075 | Passwords and authentication tokens shall not be included in application logs. | Must |
+| NFR-076 | Access to private account information shall be restricted to authorized users. | Must |
+
+## 4.13 Logging and Monitoring Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-077 | The backend shall record relevant application errors. | Must |
+| NFR-078 | The system shall record security-relevant authentication failures without logging credentials. | Must |
+| NFR-079 | Relevant administrative account management activities shall be auditable. | Must |
+| NFR-080 | Application logs shall include timestamps and sufficient context for troubleshooting. | Must |
+| NFR-081 | The backend shall provide a health-check endpoint that does not expose sensitive information. | Should |
+
+## 4.14 Portability Requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-082 | The application shall support local development using documented installation instructions. | Must |
+| NFR-083 | Deployment-specific configuration shall be separated from application source code. | Must |
+| NFR-084 | The database schema shall use supported PostgreSQL features. | Must |
+| NFR-085 | Project dependencies shall be recorded in version-controlled dependency manifests and lock files. | Must |
+
+## 4.15 Baseline Performance Test Conditions
+
+The proposed baseline performance evaluation shall use:
+
+- 50 concurrent simulated users.
+- At least 1000 registered product batches.
+- At least 10000 custody events across the test dataset.
+- Up to 100 custody events in selected verification batches.
+- A 10-minute sustained test after application warm-up.
+- A documented mix of authenticated and public requests.
+- A documented application and database configuration.
+
+Response-time measurements shall include the
+95th percentile where specified.
+
+Cold-start behavior shall be measured separately.
+
+The test environment, workload distribution,
+hardware or hosting configuration, and observed
+results shall be documented in the testing report.
+
+These targets represent proposed acceptance
+criteria rather than measured system performance.
+
+## 4.16 Non-functional Requirements Summary
+
+| Requirement Category | Identifier Range | Count |
+|---|---|---|
+| Performance | NFR-001 to NFR-006 | 6 |
+| Scalability | NFR-007 to NFR-010 | 4 |
+| Security | NFR-011 to NFR-022 | 12 |
+| Reliability | NFR-023 to NFR-029 | 7 |
+| Availability and Recovery | NFR-030 to NFR-034 | 5 |
+| Usability | NFR-035 to NFR-044 | 10 |
+| Accessibility | NFR-045 to NFR-050 | 6 |
+| Compatibility | NFR-051 to NFR-055 | 5 |
+| Maintainability | NFR-056 to NFR-064 | 9 |
+| Data Integrity | NFR-065 to NFR-072 | 8 |
+| Privacy | NFR-073 to NFR-076 | 4 |
+| Logging and Monitoring | NFR-077 to NFR-081 | 5 |
+| Portability | NFR-082 to NFR-085 | 4 |
+| Total | NFR-001 to NFR-085 | 85 |
+
+All mandatory non-functional requirements shall
+be mapped to appropriate verification methods
 in the Requirements Traceability Matrix.
 
 ---
