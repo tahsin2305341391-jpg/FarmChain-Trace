@@ -117,3 +117,28 @@ were added to the development branch.
 - Prepare the Software Requirements Specification.
 - Develop system architecture and design diagrams.
 
+
+---
+
+## Date: 29 November 2026
+
+### Task: Notion Project Management Setup
+
+### Completed Tasks
+- Set up the Notion project management workspace.
+- Organized the project management structure.
+- Added the Notion workspace link to README.md.
+- Updated the current project phase.
+
+### Notion Workspace
+https://app.notion.com/p/426538abb49f81c48774d4c883f7cded
+
+### Outcome
+Initial project management setup has been completed.
+
+### Next Planned Tasks
+- Prepare the Software Requirements Specification.
+- Define functional and non-functional requirements.
+- Define business rules and system constraints.
+- Prepare system architecture and design diagrams.
+

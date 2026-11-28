@@ -99,13 +99,21 @@ completed work, Git commit history, and project journal entries.
 - feature branches: Individual feature development
 
 ## Project Management
-Notion Workspace: To be updated
 
+The project is managed using Notion for task allocation,
+development tracking, daily journals, team collaboration,
+documentation, and milestone monitoring.
+
+[FarmChain Trace - Notion Workspace](https://app.notion.com/p/426538abb49f81c48774d4c883f7cded)
 ## Live Deployment
 Live Application URL: To be updated
 
 ## Project Status
-Initial documentation and system planning phase.
+
+Repository setup, initial documentation, and project
+management workspace setup have been completed.
+
+Current Phase: Requirements Engineering and SRS Development.
 
 ## Institution
 Daffodil International University (DIU)
