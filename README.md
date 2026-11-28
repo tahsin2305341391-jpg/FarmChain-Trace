@@ -97,6 +97,7 @@ completed work, Git commit history, and project journal entries.
 |---|---|---|
 | joya2305341509-lab | SRS user classes, role permissions, operating environment and system characteristics | df50da9 |
 | joya2305341509-lab | Non-functional requirements (NFR-001 to NFR-085), quality acceptance targets and requirement ID validation | 41c42c1 |
+| joya2305341509-lab | Data requirements (DR-001 to DR-108), proposed logical data model, entity attributes and relationships, database integrity constraints, security requirements (SEC-001 to SEC-140), authentication, authorization, JWT, password protection, hash-chain security, privacy and security verification | e537ff5 |
 
 Recorded Git authorship is distinguished from
 verified individual contributions and planned

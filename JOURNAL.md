@@ -505,3 +505,92 @@ system design, implementation, and testing.
 - Define custody history protection requirements.
 - Define hash-chain security requirements.
 - Define privacy and secure communication requirements.
+
+---
+
+## Date: 29 November 2026
+
+### Task: SRS Part 6 - Data and Security Requirements
+
+### Assigned Member
+- Joya
+- Student ID: 2305341509
+
+### Recorded Git Author
+- joya2305341509-lab
+
+### Completed Data Requirements
+- Defined 108 data requirements (DR-001 to DR-108).
+- Prepared the proposed logical data model.
+- Defined Users and Batches entities.
+- Defined CustodyTransfers and CustodyLogs entities.
+- Defined AuditLogs entity.
+- Documented proposed entity attributes and data types.
+- Defined primary and foreign key requirements.
+- Defined entity relationships and cardinalities.
+- Defined data validation requirements.
+- Defined database integrity constraints.
+- Defined data lifecycle and retention requirements.
+- Defined backup and recovery requirements.
+- Documented data representation conventions.
+
+### Completed Security Requirements
+- Defined 140 security requirements (SEC-001 to SEC-140).
+- Documented authentication security requirements.
+- Defined password protection using bcrypt.
+- Documented JWT and session security.
+- Defined role-based access control.
+- Defined resource ownership authorization.
+- Documented API and input security.
+- Defined database security requirements.
+- Defined SHA-256 hash-chain security requirements.
+- Documented centralized hash-chain limitations.
+- Defined privacy and public data protection.
+- Defined secure communication requirements.
+- Defined security logging and monitoring.
+- Defined security verification requirements.
+
+### Files Updated
+- docs/SRS.md
+
+### Git Commit
+- e537ff5 - docs: define data requirements logical data model and security requirements
+
+### GitHub Reference
+https://github.com/tahsin2305341391-jpg/FarmChain-Trace/commit/e537ff5
+
+### Verification
+- SRS version: 0.7
+- Total SRS lines: 2041
+- Functional requirements: 148
+- Non-functional requirements: 85
+- External interface requirements: 80
+- Data requirements: 108
+- Security requirements: 140
+- Total requirement identifiers: 561
+- Insertions: 602
+- Deletions: 1
+- GitHub push: Successful
+- Repository synchronization: Successful
+
+### Outcome
+The data and security requirements draft has been
+completed and pushed to GitHub.
+
+The proposed logical data model contains five
+entities and will guide the detailed database design.
+
+The security requirements will guide architecture,
+implementation, deployment and verification.
+
+The proposed design decisions remain subject to
+technical review and implementation testing.
+
+### Next Planned Tasks
+- Define business rules.
+- Define custody transfer restrictions.
+- Define batch lifecycle rules.
+- Define product availability rules.
+- Define administrative business rules.
+- Define system constraints.
+- Document technical and operational limitations.
