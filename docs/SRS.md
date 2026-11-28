@@ -11,7 +11,7 @@
 |---|---|
 | Project Name | FarmChain Trace |
 | Document Type | Software Requirements Specification |
-| Version | 0.2 |
+| Version | 0.3 |
 | Status | Draft |
 | Created Date | 29 November 2026 |
 | Institution | Daffodil International University |
@@ -30,6 +30,7 @@
 |---|---|---|
 | 0.1 | 29 November 2026 | Initial SRS structure, introduction and product overview |
 | 0.2 | 29 November 2026 | User classes, permissions, operating environment and system characteristics |
+| 0.3 | 29 November 2026 | Functional requirements for authentication, farmer module and custody transfers |
 
 ---
 
@@ -670,5 +671,132 @@ development, testing, maintenance, and future extension.
 The system architecture should support future
 enhancements without requiring unnecessary changes
 to existing core functionality.
+
+---
+
+# 3. Functional Requirements
+
+## 3.1 Functional Requirement Conventions
+
+Each functional requirement shall have a unique
+identifier for implementation, testing, and traceability.
+
+The following priority levels will be used:
+
+- Must: Mandatory for the initial system release.
+- Should: Important but not essential for the initial release.
+- Could: Optional enhancement.
+
+Unless otherwise specified, all functional requirements
+in this section have Must priority.
+
+## 3.2 Authentication and Authorization
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-001 | The system shall allow registered users to log in using their email address and password. | Must |
+| FR-002 | The system shall validate user credentials before granting access. | Must |
+| FR-003 | The system shall store passwords using bcrypt hashing rather than plaintext. | Must |
+| FR-004 | The system shall issue a signed JWT after successful authentication. | Must |
+| FR-005 | The system shall validate authentication tokens for protected API requests. | Must |
+| FR-006 | The system shall restrict protected functions according to assigned user roles. | Must |
+| FR-007 | The system shall redirect authenticated users to their appropriate role-specific dashboards. | Must |
+| FR-008 | The system shall allow authenticated users to log out by clearing their client authentication state. | Must |
+| FR-009 | The system shall reject invalid, expired, or improperly signed authentication tokens. | Must |
+| FR-010 | The system shall prevent inactive user accounts from accessing protected functions. | Must |
+| FR-011 | The system shall provide appropriate error messages for unsuccessful authentication without exposing sensitive account information. | Must |
+| FR-012 | The system shall allow consumers to access public traceability pages without authentication. | Must |
+| FR-013 | The system shall verify resource ownership and access permissions before performing protected operations. | Must |
+| FR-014 | The system shall prevent unauthorized users from accessing administrative functions. | Must |
+| FR-015 | The system shall allow authenticated users to view their own account profile. | Should |
+
+## 3.3 Farmer Module
+
+### 3.3.1 Farmer Dashboard
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-016 | The system shall provide a dedicated dashboard for authenticated farmers. | Must |
+| FR-017 | The system shall display product batches registered by the authenticated farmer. | Must |
+| FR-018 | The system shall display the current status of the farmer's registered batches. | Must |
+| FR-019 | The system shall display a summary of registered batches and custody transfer activities. | Should |
+
+### 3.3.2 Agricultural Batch Registration
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-020 | The system shall allow authorized farmers to register agricultural product batches. | Must |
+| FR-021 | The system shall require product name, quantity, unit, harvest date, and origin information during batch registration. | Must |
+| FR-022 | The system shall validate mandatory batch registration fields. | Must |
+| FR-023 | The system shall generate a unique identifier for every successfully registered batch. | Must |
+| FR-024 | The system shall associate each registered batch with the authenticated farmer. | Must |
+| FR-025 | The system shall record the batch creation timestamp. | Must |
+| FR-026 | The system shall reject invalid quantities and invalid harvest dates. | Must |
+| FR-027 | The system shall create the initial custody record when a batch is registered. | Must |
+| FR-028 | The system shall assign the registering farmer as the initial batch custodian. | Must |
+| FR-029 | The system shall complete batch registration and initial custody record creation within a single database transaction. | Must |
+
+### 3.3.3 Farmer Batch Management
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-030 | The system shall allow farmers to view detailed information about their registered batches. | Must |
+| FR-031 | The system shall allow farmers to view the custody history of their registered batches. | Must |
+| FR-032 | The system shall allow farmers to search and filter their registered batches. | Should |
+| FR-033 | The system shall allow farmers to initiate custody transfers to active authorized distributors. | Must |
+| FR-034 | The system shall prevent farmers from initiating transfers for batches outside their current custody. | Must |
+| FR-035 | The system shall prevent unauthorized modification or deletion of historical custody records. | Must |
+
+## 3.4 Custody Transfer Management
+
+Custody transfer management controls the movement
+of agricultural product batches between authorized
+supply chain participants.
+
+The initial system release will support the following
+custody transfer sequence:
+
+Farmer -> Distributor -> Retailer
+
+Consumers access traceability information but do not
+become registered custodians.
+
+### 3.4.1 Transfer Initiation
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-036 | The system shall allow the current authorized custodian to initiate a valid custody transfer. | Must |
+| FR-037 | The system shall require the selection of a valid recipient before initiating a transfer. | Must |
+| FR-038 | The system shall validate the recipient's role and account status. | Must |
+| FR-039 | The system shall create a pending transfer request after successful validation. | Must |
+| FR-040 | The system shall prevent multiple simultaneous pending transfers for the same batch. | Must |
+| FR-041 | The system shall retain the current custodian until the intended recipient accepts the transfer. | Must |
+
+### 3.4.2 Transfer Acceptance and Rejection
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-042 | The system shall display pending transfer requests to their intended recipients. | Must |
+| FR-043 | The system shall allow the intended recipient to accept a valid pending transfer request. | Must |
+| FR-044 | The system shall allow the intended recipient to reject a pending transfer request. | Must |
+| FR-045 | The system shall update the current custodian only after successful transfer acceptance. | Must |
+| FR-046 | The system shall retain the existing custodian when a transfer is rejected. | Must |
+| FR-047 | The system shall prevent unauthorized users from accepting or rejecting transfer requests. | Must |
+| FR-048 | The system shall prevent completed or rejected transfers from being processed again. | Must |
+
+### 3.4.3 Custody Record Management
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-049 | The system shall create a custody event record for each successfully accepted transfer. | Must |
+| FR-050 | The system shall record the batch identifier, previous custodian, new custodian, event type, and event timestamp. | Must |
+| FR-051 | The system shall maintain custody records in a deterministic chronological sequence. | Must |
+| FR-052 | The system shall link custody records using SHA-256 hashes. | Must |
+| FR-053 | The system shall prevent ordinary application-level modification and deletion of historical custody records. | Must |
+| FR-054 | The system shall allow authorized users to view relevant custody history. | Must |
+| FR-055 | The system shall complete transfer acceptance, custody update, and custody log creation within a single database transaction. | Must |
+| FR-056 | The system shall prevent conflicting custody updates caused by concurrent requests. | Must |
+| FR-057 | The system shall record transfer rejection status without changing batch ownership. | Must |
+| FR-058 | The system shall provide clear confirmation or error messages after custody transfer operations. | Must |
 
 ---
