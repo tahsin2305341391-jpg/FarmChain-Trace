@@ -425,3 +425,83 @@ technical review and implementation testing.
 - Document hardware interface requirements.
 - Document software interface requirements.
 - Document communication interface requirements.
+
+---
+
+## Date: 29 November 2026
+
+### Task: SRS Part 5 - External Interface Requirements
+
+### Assigned Member
+- Tahsin
+- Student ID: 2305341391
+
+### Recorded Git Author
+- tahsin2305341391-jpg
+
+### Completed Tasks
+- Defined general user interface requirements (EIR-001 to EIR-006).
+- Defined authentication interface requirements (EIR-007 to EIR-011).
+- Defined farmer interface requirements (EIR-012 to EIR-016).
+- Defined distributor interface requirements (EIR-017 to EIR-021).
+- Defined retailer interface requirements (EIR-022 to EIR-026).
+- Defined consumer interface requirements (EIR-027 to EIR-033).
+- Defined administrator interface requirements (EIR-034 to EIR-039).
+- Defined hardware interface requirements (EIR-040 to EIR-044).
+- Defined software interface requirements (EIR-045 to EIR-063).
+- Defined communication interface requirements (EIR-064 to EIR-072).
+- Defined interface error handling requirements (EIR-073 to EIR-080).
+- Documented REST API communication conventions.
+- Documented standard HTTP methods and status codes.
+- Prepared proposed JSON response formats.
+- Documented frontend and backend integration requirements.
+- Documented PostgreSQL database interface requirements.
+- Documented authentication and integrity library interfaces.
+- Documented QR code generation and scanning interfaces.
+- Prepared the external interface requirements summary.
+- Updated the SRS version and revision history.
+
+### Files Updated
+- docs/SRS.md
+
+### Git Commit
+- ad21244 - docs: define external interface requirements and API conventions
+
+### GitHub Reference
+https://github.com/tahsin2305341391-jpg/FarmChain-Trace/commit/ad21244
+
+### Verification
+- SRS version: 0.6
+- Total SRS lines: 1440
+- Functional requirements: 148
+- Non-functional requirements: 85
+- External interface requirements: 80
+- Total requirement identifiers: 313
+- Missing identifiers: 0
+- Duplicate identifiers: 0
+- Unexpected identifiers: 0
+- Git diff check: Passed
+- GitHub push: Successful
+- Repository synchronization: Successful
+
+### Outcome
+The external interface requirements draft has
+been completed and pushed to GitHub.
+
+All existing functional and non-functional
+requirements have been preserved.
+
+The proposed interface and API conventions
+remain subject to technical review, detailed
+system design, implementation, and testing.
+
+### Next Planned Tasks
+- Define data requirements.
+- Define system entities and data attributes.
+- Define data relationships and integrity constraints.
+- Define data validation requirements.
+- Define authentication and authorization security requirements.
+- Define password and JWT security requirements.
+- Define custody history protection requirements.
+- Define hash-chain security requirements.
+- Define privacy and secure communication requirements.
