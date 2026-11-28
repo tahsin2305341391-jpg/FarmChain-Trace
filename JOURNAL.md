@@ -142,3 +142,48 @@ Initial project management setup has been completed.
 - Define business rules and system constraints.
 - Prepare system architecture and design diagrams.
 
+
+---
+
+## Date: 29 November 2026
+
+### Task: SRS Part 1 - Introduction and Product Overview
+
+### Contributor
+- Tahsin
+- Student ID: 2305341391
+
+### Completed Tasks
+- Created the initial SRS document structure.
+- Added document information and revision history.
+- Defined the project background and problem statement.
+- Documented project objectives and scope.
+- Defined in-scope and out-of-scope features.
+- Added definitions and abbreviations.
+- Established requirement identification conventions.
+- Documented the product perspective.
+- Defined the planned three-tier architecture.
+- Documented major system functions.
+- Described the farm-to-table supply chain workflow.
+
+### Files Updated
+- docs/SRS.md
+
+### Git Commit
+- 945c132 - docs: add SRS introduction and product overview
+
+### GitHub Reference
+https://github.com/tahsin2305341391-jpg/FarmChain-Trace/commit/945c132
+
+### Outcome
+The initial SRS draft has been prepared.
+The introduction and product overview sections are
+ready for further requirements engineering and review.
+
+### Next Planned Tasks
+- Define user classes and characteristics.
+- Define the operating environment.
+- Document functional requirements.
+- Document non-functional requirements.
+- Define business rules and system constraints.
+
