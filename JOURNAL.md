@@ -594,3 +594,93 @@ technical review and implementation testing.
 - Define administrative business rules.
 - Define system constraints.
 - Document technical and operational limitations.
+
+---
+
+## Date: 29 November 2026
+
+### Task: SRS Part 7 - Business Rules and System Constraints
+
+### Assigned Member
+- Tahsin
+- Student ID: 2305341391
+
+### Recorded Git Author
+- tahsin2305341391-jpg
+
+### Completed Business Rules
+- Defined 120 business rules (BR-001 to BR-120).
+- Defined user account rules.
+- Defined role and authorization rules.
+- Defined agricultural batch registration rules.
+- Defined custody transfer rules.
+- Defined distributor movement rules.
+- Defined retailer availability rules.
+- Defined QR code rules.
+- Defined consumer traceability rules.
+- Defined hash-chain integrity rules.
+- Defined administrative business rules.
+
+### Completed System Constraints
+- Defined 80 system constraints (SC-001 to SC-080).
+- Defined technology constraints.
+- Defined architecture constraints.
+- Defined database constraints.
+- Defined security and privacy constraints.
+- Defined operational constraints.
+- Defined deployment constraints.
+- Defined project scope constraints.
+- Defined development constraints.
+
+### Files Updated
+- docs/SRS.md
+
+### Git Commit
+- d5421ae - docs: define business rules and system constraints
+
+### GitHub Reference
+https://github.com/tahsin2305341391-jpg/FarmChain-Trace/commit/d5421ae
+
+### Verification
+- SRS version: 0.8
+- Total SRS lines: 2382
+- Functional requirements: 148
+- Non-functional requirements: 85
+- External interface requirements: 80
+- Data requirements: 108
+- Security requirements: 140
+- Business rules: 120
+- System constraints: 80
+- Total documented identifiers: 761
+- Insertions: 342
+- Deletions: 1
+- Sequential identifier validation: Passed
+- Git diff validation: Passed
+- GitHub push: Successful
+
+### Development Issues and Resolution
+- Initial system constraint validation failed because
+  the required Python script was missing locally.
+- Downloaded and executed the system constraints script.
+- Successfully added all 80 system constraints.
+- Preserved all existing requirement identifiers.
+- Updated SRS version from 0.7 to 0.8.
+
+### Outcome
+The business rules and system constraints draft
+has been completed and pushed to GitHub.
+
+Seven of ten planned SRS drafting milestones
+have been completed.
+
+The documented rules and constraints remain
+subject to technical consistency review and
+implementation verification.
+
+### Next Planned Tasks
+- Define assumptions and dependencies.
+- Document technical dependencies.
+- Document operational assumptions.
+- Document project risks and limitations.
+- Prepare system design references.
+- Establish requirements-to-design mapping.
