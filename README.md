@@ -83,11 +83,9 @@ traceability and SHA-256 hash-linked custody records.
 
 ## Contribution Tracking
 
-## Contribution Tracking
-
 | Member | Completed Contributions |
 |---|---|
-| Tahsin | Repository initialization, project folder structure, Gitignore configuration, README documentation, initial date-wise project journal |
+| Tahsin | Repository initialization, project folder structure, Gitignore configuration, README documentation, development journal, Notion integration, SRS introduction and product overview, functional requirement conventions, authentication and authorization (FR-001 to FR-015), farmer module (FR-016 to FR-035), custody transfer management (FR-036 to FR-058) |
 | Joya | Project proposal documentation, contribution guidelines, team responsibility planning, development workflow definition |
 
 Individual contributions will be updated based on actual
