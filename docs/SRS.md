@@ -11,7 +11,7 @@
 |---|---|
 | Project Name | FarmChain Trace |
 | Document Type | Software Requirements Specification |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Draft |
 | Created Date | 29 November 2026 |
 | Institution | Daffodil International University |
@@ -31,6 +31,7 @@
 | 0.1 | 29 November 2026 | Initial SRS structure, introduction and product overview |
 | 0.2 | 29 November 2026 | User classes, permissions, operating environment and system characteristics |
 | 0.3 | 29 November 2026 | Functional requirements for authentication, farmer module and custody transfers |
+| 0.4 | 29 November 2026 | Remaining functional requirements and functional requirements summary |
 
 ---
 
@@ -798,5 +799,175 @@ become registered custodians.
 | FR-056 | The system shall prevent conflicting custody updates caused by concurrent requests. | Must |
 | FR-057 | The system shall record transfer rejection status without changing batch ownership. | Must |
 | FR-058 | The system shall provide clear confirmation or error messages after custody transfer operations. | Must |
+
+---
+
+## 3.5 Distributor Module
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-059 | The system shall provide a dedicated distributor dashboard. | Must |
+| FR-060 | The system shall display incoming custody transfer requests assigned to the authenticated distributor. | Must |
+| FR-061 | The system shall allow distributors to accept or reject authorized incoming transfers. | Must |
+| FR-062 | The system shall display batches currently held by the distributor. | Must |
+| FR-063 | The system shall allow distributors to view authorized batch details. | Must |
+| FR-064 | The system shall allow distributors to record product movement events. | Must |
+| FR-065 | The system shall require location information for movement events. | Must |
+| FR-066 | The system shall record the timestamp and responsible distributor for each movement event. | Must |
+| FR-067 | The system shall append movement events to the batch custody history. | Must |
+| FR-068 | The system shall generate a hash for each recorded movement event. | Must |
+| FR-069 | The system shall prevent distributors from recording movement events for batches outside their current custody. | Must |
+| FR-070 | The system shall allow distributors to initiate custody transfers to active authorized retailers. | Must |
+| FR-071 | The system shall allow distributors to view outgoing transfer statuses. | Must |
+| FR-072 | The system shall allow distributors to view authorized custody history. | Must |
+| FR-073 | The system shall allow distributors to search and filter authorized batches. | Should |
+
+## 3.6 Retailer Module
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-074 | The system shall provide a dedicated retailer dashboard. | Must |
+| FR-075 | The system shall display incoming transfer requests assigned to the authenticated retailer. | Must |
+| FR-076 | The system shall allow retailers to accept or reject authorized incoming transfers. | Must |
+| FR-077 | The system shall display batches currently held by the retailer. | Must |
+| FR-078 | The system shall allow retailers to view product batch details. | Must |
+| FR-079 | The system shall allow retailers to view the recorded custody history of received batches. | Must |
+| FR-080 | The system shall allow retailers to update the availability status of batches under their current custody. | Must |
+| FR-081 | The system shall support Available and Unavailable product availability statuses. | Must |
+| FR-082 | The system shall record the timestamp of availability updates. | Must |
+| FR-083 | The system shall prevent unauthorized availability updates. | Must |
+| FR-084 | The system shall allow retailers to generate traceability QR codes for batches under their current custody. | Must |
+| FR-085 | The system shall allow retailers to view previously generated QR codes. | Must |
+| FR-086 | The system shall allow retailers to download QR codes for printing or display. | Must |
+| FR-087 | The system shall allow retailers to search and filter authorized batches. | Should |
+
+## 3.7 Consumer Module
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-088 | The system shall provide a publicly accessible product traceability interface. | Must |
+| FR-089 | The system shall allow consumers to access traceability information without creating an account. | Must |
+| FR-090 | The system shall provide a browser-based QR code scanning interface. | Must |
+| FR-091 | The system shall request camera permission when browser-based QR scanning is initiated. | Must |
+| FR-092 | The system shall support direct access through a valid traceability URL. | Must |
+| FR-093 | The system shall display the public batch identifier and product name. | Must |
+| FR-094 | The system shall display approved harvest date and product origin information. | Must |
+| FR-095 | The system shall display approved quantity and unit information. | Must |
+| FR-096 | The system shall display the recorded supply chain journey in chronological order. | Must |
+| FR-097 | The system shall display approved custody event types, locations, and timestamps. | Must |
+| FR-098 | The system shall display the current product availability status. | Must |
+| FR-099 | The system shall display the custody record integrity verification result. | Must |
+| FR-100 | The system shall provide an appropriate error message for invalid or unknown traceability identifiers. | Must |
+| FR-101 | The system shall prevent public users from modifying batch or custody records. | Must |
+| FR-102 | The system shall exclude private account information from public traceability responses. | Must |
+
+## 3.8 Administrator Module
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-103 | The system shall provide a protected administrator dashboard. | Must |
+| FR-104 | The system shall allow administrators to view registered user accounts. | Must |
+| FR-105 | The system shall allow administrators to create authorized user accounts. | Must |
+| FR-106 | The system shall allow administrators to assign supported user roles during account creation. | Must |
+| FR-107 | The system shall allow administrators to activate or deactivate eligible user accounts. | Must |
+| FR-108 | The system shall prevent administrators from accidentally deactivating the last active administrator account. | Must |
+| FR-109 | The system shall allow administrators to view all registered product batches. | Must |
+| FR-110 | The system shall allow administrators to view custody transfer records. | Must |
+| FR-111 | The system shall allow administrators to inspect custody event history. | Must |
+| FR-112 | The system shall allow administrators to initiate integrity verification for a selected batch. | Must |
+| FR-113 | The system shall display detected custody record inconsistencies to administrators. | Must |
+| FR-114 | The system shall display summary statistics for users, batches, and custody transfers. | Must |
+| FR-115 | The system shall allow administrators to search and filter system records. | Should |
+| FR-116 | The system shall prevent ordinary administrative operations from modifying or deleting historical custody logs. | Must |
+| FR-117 | The system shall record relevant administrative account management activities. | Must |
+
+## 3.9 QR Code Management
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-118 | The system shall associate each batch with a unique public traceability identifier. | Must |
+| FR-119 | The system shall generate a traceability URL using the public application address and batch traceability identifier. | Must |
+| FR-120 | The system shall encode the traceability URL within a QR code. | Must |
+| FR-121 | The system shall ensure that repeated QR code generation for the same batch resolves to the same traceability record. | Must |
+| FR-122 | The system shall support downloading QR codes in PNG format. | Must |
+| FR-123 | The system shall generate QR codes that can be scanned using compatible smartphone cameras. | Must |
+| FR-124 | The system shall prevent authentication credentials and private account information from being embedded in QR codes. | Must |
+| FR-125 | The system shall display updated permitted batch information when an existing QR code is accessed. | Must |
+| FR-126 | The system shall handle invalid QR code content without exposing sensitive system information. | Must |
+
+## 3.10 Hash-chain Integrity Verification
+
+### 3.10.1 Hash Generation
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-127 | The system shall generate custody event hashes using SHA-256. | Must |
+| FR-128 | The system shall maintain an independent custody hash chain for each registered batch. | Must |
+| FR-129 | The system shall use a documented deterministic serialization format for hash input. | Must |
+| FR-130 | The system shall assign a predefined genesis previous-hash value to the first custody event. | Must |
+| FR-131 | The system shall include the batch identifier, event sequence, event type, relevant custodian identifiers, timestamp, event data, and previous hash in the canonical hash input. | Must |
+| FR-132 | The system shall store the generated hash and previous hash with each custody event. | Must |
+| FR-133 | The system shall reference the preceding custody event hash when creating a subsequent custody event. | Must |
+| FR-134 | The system shall generate and store custody hashes within the associated database transaction. | Must |
+
+### 3.10.2 Integrity Verification
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-135 | The system shall retrieve custody events in their defined sequence during integrity verification. | Must |
+| FR-136 | The system shall recompute each custody event hash using its stored canonical input fields. | Must |
+| FR-137 | The system shall compare each recomputed hash with its corresponding stored hash. | Must |
+| FR-138 | The system shall validate the previous-hash relationship between consecutive custody events. | Must |
+| FR-139 | The system shall validate the genesis previous-hash value. | Must |
+| FR-140 | The system shall detect missing or inconsistent event sequence numbers. | Must |
+| FR-141 | The system shall compare the final event hash and event count against the maintained batch verification reference. | Must |
+| FR-142 | The system shall report a failed integrity result when a hash, sequence, or verification reference inconsistency is detected. | Must |
+| FR-143 | The system shall report a successful integrity result only when all required verification checks pass. | Must |
+| FR-144 | The system shall distinguish verification failures from unavailable verification results caused by system errors. | Must |
+| FR-145 | The system shall provide detailed verification failure information to authorized administrators. | Must |
+| FR-146 | The system shall display a simplified integrity verification result to public consumers. | Must |
+| FR-147 | The system shall perform integrity verification without modifying historical custody records. | Must |
+| FR-148 | The system shall not represent a successful integrity result as proof of physical product authenticity. | Must |
+
+### 3.10.3 Integrity Verification Limitations
+
+FarmChain Trace uses a centralized hash-linked record
+architecture rather than a distributed blockchain.
+
+The verification mechanism is intended to detect
+inconsistencies in recorded custody events.
+
+A successful verification result indicates consistency
+with the stored records and maintained verification
+reference at the time of verification.
+
+It does not independently prove that the recorded
+physical supply chain events occurred.
+
+A privileged attacker capable of rewriting the entire
+custody chain and its verification reference may
+circumvent this mechanism.
+
+## 3.11 Functional Requirements Summary
+
+| Requirement Group | Identifier Range | Count |
+|---|---|---|
+| Authentication and Authorization | FR-001 to FR-015 | 15 |
+| Farmer Module | FR-016 to FR-035 | 20 |
+| Custody Transfer Management | FR-036 to FR-058 | 23 |
+| Distributor Module | FR-059 to FR-073 | 15 |
+| Retailer Module | FR-074 to FR-087 | 14 |
+| Consumer Module | FR-088 to FR-102 | 15 |
+| Administrator Module | FR-103 to FR-117 | 15 |
+| QR Code Management | FR-118 to FR-126 | 9 |
+| Hash-chain Integrity Verification | FR-127 to FR-148 | 22 |
+| Total | FR-001 to FR-148 | 148 |
+
+All functional requirements shall be reviewed
+against the project scope before the SRS is finalized.
+
+Each mandatory requirement shall be mapped to
+appropriate implementation components and test cases
+in the Requirements Traceability Matrix.
 
 ---
