@@ -11,7 +11,7 @@
 |---|---|
 | Project Name | FarmChain Trace |
 | Document Type | Software Requirements Specification |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | Draft |
 | Created Date | 29 November 2026 |
 | Institution | Daffodil International University |
@@ -35,6 +35,7 @@
 | 0.5 | 29 November 2026 | Non-functional requirements and quality acceptance targets |
 | 0.6 | 29 November 2026 | External interface requirements and API communication conventions |
 | 0.7 | 29 November 2026 | Data requirements, logical data model and security requirements |
+| 0.8 | 29 November 2026 | Business rules and system constraints |
 
 ---
 
@@ -2037,5 +2038,345 @@ Use an explicit allowlist: public identifier, product name, quantity and unit, h
 | Total | SEC-001 to SEC-140 | 140 |
 
 Proposed security configurations require technical review. Documented requirements are not evidence of implemented or tested controls.
+
+---
+
+# 8. Business Rules
+
+## 8.1 Overview
+
+The following mandatory business rules define permitted operations and domain invariants for FarmChain Trace. They complement existing functional, data and security requirements and are subject to cross-reference review.
+
+## 8.2 User Account Rules
+
+| ID | Business Rule |
+|---|---|
+| BR-001 | Operational users must have an account before accessing protected functions. |
+| BR-002 | Each account must have a unique normalized email address. |
+| BR-003 | An account must be associated with one supported operational role. |
+| BR-004 | Only active accounts may perform protected operations. |
+| BR-005 | Account credentials must not be shared between users. |
+| BR-006 | Account deactivation must preserve historical references. |
+| BR-007 | Consumers do not require an account for public traceability. |
+| BR-008 | Account creation must follow the authorized administrative workflow. |
+| BR-009 | Account credentials must not appear in public traceability records. |
+| BR-010 | The last active administrator must not be deactivated. |
+
+## 8.3 Role and Authorization Rules
+
+| ID | Business Rule |
+|---|---|
+| BR-011 | Permissions must be determined by the authenticated account role. |
+| BR-012 | Farmers may register batches under their own identity. |
+| BR-013 | Farmers may initiate transfers only for batches in their custody. |
+| BR-014 | Distributors may record movement only for batches in their custody. |
+| BR-015 | Distributors may initiate transfers only to eligible retailers. |
+| BR-016 | Retailers may manage availability only for batches in their custody. |
+| BR-017 | Only the intended eligible recipient may decide a pending transfer. |
+| BR-018 | Consumers may retrieve only approved public information. |
+| BR-019 | Administrators may monitor all batches without ordinary historical editing privileges. |
+| BR-020 | Knowing a resource identifier does not grant permission to modify it. |
+
+## 8.4 Batch Registration Rules
+
+| ID | Business Rule |
+|---|---|
+| BR-021 | Each registered batch must have a unique internal identifier. |
+| BR-022 | Each batch must have a unique public traceability identifier. |
+| BR-023 | Each batch must identify its originating farmer. |
+| BR-024 | A batch must identify its product name. |
+| BR-025 | A batch quantity must be positive. |
+| BR-026 | A batch must specify a supported quantity unit. |
+| BR-027 | A batch must specify a valid harvest date. |
+| BR-028 | A harvest date must not be in the future. |
+| BR-029 | A batch must specify its origin. |
+| BR-030 | The originating farmer must be the initial custodian. |
+| BR-031 | Registration must create an initial custody event. |
+| BR-032 | Registration must not succeed without its initial custody event. |
+| BR-033 | Batch identifiers must remain stable throughout the traceability lifecycle. |
+| BR-034 | A batch must not be offered as available before retailer custody. |
+| BR-035 | Batch registration must not imply independent verification of physical product authenticity. |
+
+## 8.5 Custody Transfer Rules
+
+| ID | Business Rule |
+|---|---|
+| BR-036 | A farmer may transfer a batch to an eligible distributor. |
+| BR-037 | A distributor may transfer a batch to an eligible retailer. |
+| BR-038 | A consumer cannot receive custody through the system. |
+| BR-039 | A retailer cannot initiate a further custody transfer within the defined scope. |
+| BR-040 | Only the current custodian may initiate a transfer. |
+| BR-041 | A transfer must identify one existing batch. |
+| BR-042 | A transfer must identify its sender. |
+| BR-043 | A transfer must identify its intended recipient. |
+| BR-044 | The intended recipient must be active when a transfer is initiated. |
+| BR-045 | A transfer must follow the permitted role progression. |
+| BR-046 | A newly initiated transfer must be pending. |
+| BR-047 | A batch may have at most one pending transfer. |
+| BR-048 | A pending transfer does not change current custody. |
+| BR-049 | Only the intended recipient may accept a pending transfer. |
+| BR-050 | Only the intended recipient may reject a pending transfer. |
+| BR-051 | The recipient must remain eligible when accepting a transfer. |
+| BR-052 | Acceptance must change custody and create its corresponding custody event atomically. |
+| BR-053 | Rejection must preserve the existing custodian. |
+| BR-054 | A decided transfer must not be processed again. |
+| BR-055 | Concurrent decisions must not produce multiple successful custody changes for one transfer. |
+
+## 8.6 Distributor Movement Rules
+
+| ID | Business Rule |
+|---|---|
+| BR-056 | A distributor must hold current custody to record movement. |
+| BR-057 | A movement record must refer to an existing batch. |
+| BR-058 | A movement record must include the required location information. |
+| BR-059 | A movement record must identify the responsible actor. |
+| BR-060 | A movement record must have a server-assigned event timestamp. |
+| BR-061 | A movement event must be appended to the batch history. |
+| BR-062 | A movement event must not independently change custody. |
+| BR-063 | A movement event must follow the batch event sequence. |
+| BR-064 | Movement history must not be overwritten through ordinary operations. |
+| BR-065 | Recorded locations represent submitted information rather than independently verified GPS evidence. |
+
+## 8.7 Retailer Availability Rules
+
+| ID | Business Rule |
+|---|---|
+| BR-066 | Availability management is restricted to the current retailer custodian. |
+| BR-067 | A retailer must accept custody before managing availability. |
+| BR-068 | Availability must use the supported Available or Unavailable states. |
+| BR-069 | A batch outside retailer custody must not be presented as available. |
+| BR-070 | Availability changes must refer to an existing batch. |
+| BR-071 | Availability changes must be authorized on the server. |
+| BR-072 | Availability changes must update the applicable batch timestamp. |
+| BR-073 | Availability changes must not independently change custody. |
+| BR-074 | Public traceability must reflect the current recorded availability. |
+| BR-075 | Availability indicates a recorded status rather than a guarantee of physical stock. |
+
+## 8.8 QR Code Rules
+
+| ID | Business Rule |
+|---|---|
+| BR-076 | A retailer must hold current custody to generate a batch QR code. |
+| BR-077 | A QR code must identify a single batch public traceability URL. |
+| BR-078 | Repeated QR generation for a batch must refer to the same public record. |
+| BR-079 | A QR code must not contain account credentials. |
+| BR-080 | A QR code must not expose private account information. |
+| BR-081 | A QR code must support access to the public traceability interface. |
+| BR-082 | QR generation must not change custody. |
+| BR-083 | QR generation must not create a duplicate batch. |
+| BR-084 | Invalid QR content must not be treated as a valid traceability record. |
+| BR-085 | A QR code identifies a digital record rather than certifying the physical product. |
+
+## 8.9 Consumer Traceability Rules
+
+| ID | Business Rule |
+|---|---|
+| BR-086 | Public traceability must be accessible without operational authentication. |
+| BR-087 | Public lookup must use the approved public batch identifier. |
+| BR-088 | Public access must be read-only. |
+| BR-089 | Public information must be limited to approved fields. |
+| BR-090 | Public custody history must be presented in chronological sequence. |
+| BR-091 | Public traceability must display the recorded product origin. |
+| BR-092 | Public traceability must display the recorded availability status. |
+| BR-093 | Public integrity results must distinguish inconsistency from verification unavailability. |
+| BR-094 | Invalid or unknown public identifiers must not expose private records. |
+| BR-095 | Public traceability must not claim independent certification of product authenticity. |
+
+## 8.10 Hash-chain Integrity Rules
+
+| ID | Business Rule |
+|---|---|
+| BR-096 | Each batch must have an independent custody hash chain. |
+| BR-097 | The first custody event must use the defined genesis previous hash. |
+| BR-098 | Each subsequent event must reference its predecessor hash. |
+| BR-099 | Event hashes must use SHA-256. |
+| BR-100 | Hash inputs must follow the documented canonical representation. |
+| BR-101 | Event sequence numbers must be unique within a batch. |
+| BR-102 | Custody events must be appended rather than ordinarily overwritten. |
+| BR-103 | The latest event hash must be maintained consistently with the event history. |
+| BR-104 | The expected event count must be maintained consistently with the event history. |
+| BR-105 | Custody event insertion and verification reference updates must be atomic. |
+| BR-106 | Verification must recompute event hashes and check predecessor links. |
+| BR-107 | Verification must check event sequence completeness. |
+| BR-108 | Verification must compare the final hash and event count with the maintained reference. |
+| BR-109 | Verification must not modify historical custody events. |
+| BR-110 | A successful consistency check must not be represented as proof against privileged rewriting or physical fraud. |
+
+## 8.11 Administrative Rules
+
+| ID | Business Rule |
+|---|---|
+| BR-111 | Administrative account management must require administrator authorization. |
+| BR-112 | Account creation must assign a supported operational role. |
+| BR-113 | Account activation and deactivation must follow the authorized workflow. |
+| BR-114 | Administrative account management actions must be audited. |
+| BR-115 | Administrators may inspect system-wide batch records. |
+| BR-116 | Administrators may inspect custody transfer records. |
+| BR-117 | Administrators may initiate read-only integrity verification. |
+| BR-118 | Detailed integrity diagnostics must be restricted to authorized users. |
+| BR-119 | Administrative monitoring must not grant ordinary custody history modification rights. |
+| BR-120 | Administrative audit records must not contain passwords or authentication tokens. |
+
+## 8.12 Business Rules Summary
+
+| Category | Count |
+|---|---|
+| User Account Rules | 10 |
+| Role and Authorization Rules | 10 |
+| Batch Registration Rules | 15 |
+| Custody Transfer Rules | 20 |
+| Distributor Movement Rules | 10 |
+| Retailer Availability Rules | 10 |
+| QR Code Rules | 10 |
+| Consumer Traceability Rules | 10 |
+| Hash-chain Integrity Rules | 15 |
+| Administrative Rules | 10 |
+| Total | 120 |
+
+Business rules shall be cross-referenced to applicable requirements, design components and verification cases during traceability matrix preparation.
+
+---
+
+# 9. System Constraints
+
+## 9.1 Overview
+
+The following constraints define the technical, operational and project boundaries of FarmChain Trace. SC identifiers supplement existing requirements and do not replace them. Hosting choices remain subject to technical review.
+
+## 9.2 Technology Constraints
+
+| ID | Constraint |
+|---|---|
+| SC-001 | The web client shall use React. |
+| SC-002 | The user interface shall use Tailwind CSS for styling. |
+| SC-003 | The server shall use Node.js and Express. |
+| SC-004 | Persistent application data shall use PostgreSQL. |
+| SC-005 | Client-server communication shall use documented REST interfaces. |
+| SC-006 | JSON shall be the default API data representation. |
+| SC-007 | Password hashing shall use bcrypt. |
+| SC-008 | Protected API authentication shall use signed JWTs. |
+| SC-009 | Custody event hashing shall use SHA-256. |
+| SC-010 | QR generation and scanning shall use compatible web libraries such as qrcode and html5-qrcode. |
+
+## 9.3 Architecture Constraints
+
+| ID | Constraint |
+|---|---|
+| SC-011 | The system shall follow a centralized client-server architecture. |
+| SC-012 | The browser shall not connect directly to PostgreSQL. |
+| SC-013 | Authorization decisions shall be enforced on the server. |
+| SC-014 | Business logic shall be separated from presentation logic. |
+| SC-015 | Database access shall be mediated by the backend data layer. |
+| SC-016 | Public traceability shall use a read-only interface. |
+| SC-017 | Each batch shall have an independent custody hash chain. |
+| SC-018 | Hash-chain verification shall not require a distributed consensus network. |
+| SC-019 | Environment-specific configuration shall be separated from application source. |
+| SC-020 | Changes to documented interfaces shall be reflected in the API documentation. |
+
+## 9.4 Database Constraints
+
+| ID | Constraint |
+|---|---|
+| SC-021 | Persistent entities shall have stable primary keys. |
+| SC-022 | Required entity relationships shall use foreign keys. |
+| SC-023 | Public batch identifiers shall be unique. |
+| SC-024 | Batch quantities shall be positive and respect the documented precision. |
+| SC-025 | Custody event sequence numbers shall be unique within each batch. |
+| SC-026 | At most one pending transfer shall exist per batch. |
+| SC-027 | An accepted transfer shall correspond to exactly one acceptance event. |
+| SC-028 | Batch creation and transfer acceptance shall use atomic transactions. |
+| SC-029 | Ordinary application operations shall not delete historical custody records. |
+| SC-030 | Schema changes shall be managed through documented migrations. |
+
+## 9.5 Security and Privacy Constraints
+
+| ID | Constraint |
+|---|---|
+| SC-031 | Production web communication shall use HTTPS. |
+| SC-032 | Passwords shall not be stored in plaintext. |
+| SC-033 | Secrets shall not be committed to the repository. |
+| SC-034 | Protected requests shall validate authentication and authorization. |
+| SC-035 | Public identifiers shall not substitute for authorization checks. |
+| SC-036 | Public responses shall expose only approved traceability fields. |
+| SC-037 | Passwords and authentication tokens shall not appear in application logs. |
+| SC-038 | Database queries shall use parameterized operations. |
+| SC-039 | Database credentials shall be restricted to authorized server processes. |
+| SC-040 | Hash-chain results shall not be represented as proof of physical product authenticity. |
+
+## 9.6 Operational Constraints
+
+| ID | Constraint |
+|---|---|
+| SC-041 | Online traceability requires network access to the deployed service. |
+| SC-042 | Browser-based camera scanning requires a compatible camera and permission. |
+| SC-043 | Direct traceability URLs shall remain an alternative to camera scanning. |
+| SC-044 | The system shall not depend on dedicated scanning hardware. |
+| SC-045 | Custody transfers shall follow the documented farmer-distributor-retailer workflow. |
+| SC-046 | A pending transfer shall not itself change current custody. |
+| SC-047 | Movement recording shall be restricted to authorized distributors with current custody. |
+| SC-048 | Retailer availability updates shall require authorized current retailer custody. |
+| SC-049 | The system shall distinguish verification failures from service unavailability. |
+| SC-050 | Physical product handling and the accuracy of manually entered origin data remain outside automated verification. |
+
+## 9.7 Deployment Constraints
+
+| ID | Constraint |
+|---|---|
+| SC-051 | The frontend shall be deployable as a web application. |
+| SC-052 | The backend hosting environment shall support the selected Node.js runtime. |
+| SC-053 | The database hosting environment shall support PostgreSQL. |
+| SC-054 | Production credentials shall be supplied through secure configuration. |
+| SC-055 | Production API origins shall be explicitly configured. |
+| SC-056 | The deployed public traceability URL shall be reachable without login. |
+| SC-057 | Database persistence shall not rely on ephemeral application storage. |
+| SC-058 | Deployment instructions shall identify required environment variables. |
+| SC-059 | Backup and restore procedures shall be documented before final demonstration. |
+| SC-060 | Hosting provider selection shall account for service limits and project resources; provider availability is not guaranteed. |
+
+## 9.8 Project Scope Constraints
+
+| ID | Constraint |
+|---|---|
+| SC-061 | The project shall not implement a full blockchain network. |
+| SC-062 | Cryptocurrency and token transactions are outside scope. |
+| SC-063 | Payment processing is outside scope. |
+| SC-064 | Machine learning and automated anomaly detection are outside scope. |
+| SC-065 | AI-based product authenticity verification is outside scope. |
+| SC-066 | Native mobile applications are outside scope. |
+| SC-067 | Multilingual interfaces are outside the initial scope. |
+| SC-068 | IoT sensor integration is outside scope. |
+| SC-069 | Automated GPS tracking is outside scope. |
+| SC-070 | Consumer accounts and consumer custody transfers are outside the initial scope. |
+
+## 9.9 Development Constraints
+
+| ID | Constraint |
+|---|---|
+| SC-071 | Source code and project documentation shall be maintained in Git. |
+| SC-072 | The develop branch shall serve as the integration branch under the documented workflow. |
+| SC-073 | Contributions shall be recorded using accurate authorship and actual work records. |
+| SC-074 | Development journal entries shall be maintained with dates and relevant commit references. |
+| SC-075 | README contribution records shall distinguish planned responsibilities from completed work. |
+| SC-076 | The Notion workspace shall reflect verified project progress. |
+| SC-077 | Dependencies shall be recorded using appropriate package manifests and lockfiles. |
+| SC-078 | Critical requirements shall be mapped to verification cases in the traceability matrix. |
+| SC-079 | Testing shall use authorized environments and appropriate synthetic data. |
+| SC-080 | Proposed design decisions and performance targets shall not be reported as implemented or achieved without evidence. |
+
+## 9.10 System Constraints Summary
+
+| Category | Count |
+|---|---:|
+| Technology Constraints | 10 |
+| Architecture Constraints | 10 |
+| Database Constraints | 10 |
+| Security and Privacy Constraints | 10 |
+| Operational Constraints | 10 |
+| Deployment Constraints | 10 |
+| Project Scope Constraints | 10 |
+| Development Constraints | 10 |
+| Total | 80 |
+
+Constraints shall be reviewed for consistency with the functional and non-functional requirements and mapped to applicable design and verification evidence.
 
 ---
