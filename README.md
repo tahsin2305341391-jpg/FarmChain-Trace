@@ -83,10 +83,12 @@ traceability and SHA-256 hash-linked custody records.
 
 ## Contribution Tracking
 
+## Contribution Tracking
+
 | Member | Completed Contributions |
 |---|---|
-| Tahsin | Repository initialization, folder structure, Gitignore configuration, README documentation |
-| Joya | Contributions pending |
+| Tahsin | Repository initialization, project folder structure, Gitignore configuration, README documentation, initial date-wise project journal |
+| Joya | Project proposal documentation, contribution guidelines, team responsibility planning, development workflow definition |
 
 Individual contributions will be updated based on actual
 completed work, Git commit history, and project journal entries.

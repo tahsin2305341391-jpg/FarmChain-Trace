@@ -84,3 +84,36 @@ Completed
 - Synchronize project progress with Notion.
 - Push journal updates to the GitHub repository.
 
+
+---
+
+## Date: 29 November 2026
+
+### Development Record
+
+### Completed Tasks
+- Prepared the FarmChain Trace project proposal.
+- Documented the problem statement and proposed solution.
+- Defined project objectives, scope, and limitations.
+- Documented system users and proposed technologies.
+- Prepared contribution guidelines.
+- Defined planned team responsibilities.
+- Established development workflow and coding standards.
+- Defined testing and documentation requirements.
+
+### Git Commits
+- 04033fd - docs: prepare FarmChain Trace project proposal
+- 6f0ee33 - docs: define team responsibilities and contribution guidelines
+
+### Recorded Git Author
+- joya2305341509-lab
+
+### Outcome
+The project proposal and contribution guidelines
+were added to the development branch.
+
+### Next Planned Tasks
+- Set up the Notion project workspace.
+- Prepare the Software Requirements Specification.
+- Develop system architecture and design diagrams.
+
