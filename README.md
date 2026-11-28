@@ -85,7 +85,7 @@ traceability and SHA-256 hash-linked custody records.
 
 | Member | Completed Contributions |
 |---|---|
-| Tahsin | Repository initialization, project folder structure, Gitignore configuration, README documentation, development journal, Notion integration, SRS introduction and product overview, functional requirement conventions, authentication and authorization (FR-001 to FR-015), farmer module (FR-016 to FR-035), custody transfer management (FR-036 to FR-058) |
+| Tahsin | Repository initialization, project folder structure, Gitignore configuration, README documentation, development journal, Notion integration, SRS introduction and product overview, functional requirement conventions, authentication and authorization (FR-001 to FR-015), farmer module (FR-016 to FR-035), custody transfer management (FR-036 to FR-058), distributor module requirements (FR-059 to FR-073), retailer module requirements (FR-074 to FR-087), consumer module requirements (FR-088 to FR-102), administrator module requirements (FR-103 to FR-117), QR code management requirements (FR-118 to FR-126), hash-chain integrity requirements (FR-127 to FR-148), functional requirement ID validation |
 | Joya | Project proposal documentation, contribution guidelines, team responsibility planning, development workflow definition |
 
 Individual contributions will be updated based on actual

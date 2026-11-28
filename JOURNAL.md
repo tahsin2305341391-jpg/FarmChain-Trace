@@ -290,3 +290,62 @@ database development, API implementation, and testing.
 - Define administrator module requirements.
 - Define QR code management requirements.
 - Define hash-chain integrity verification requirements.
+
+---
+
+## Date: 29 November 2026
+
+### Task: SRS Part 3B - Remaining Functional Requirements
+
+### Contributor
+- Tahsin
+- Student ID: 2305341391
+
+### Completed Tasks
+- Defined distributor module requirements (FR-059 to FR-073).
+- Defined retailer module requirements (FR-074 to FR-087).
+- Defined consumer module requirements (FR-088 to FR-102).
+- Defined administrator module requirements (FR-103 to FR-117).
+- Defined QR code management requirements (FR-118 to FR-126).
+- Defined hash-chain integrity requirements (FR-127 to FR-148).
+- Documented hash generation and verification requirements.
+- Documented centralized hash-chain limitations.
+- Prepared the functional requirements summary.
+- Updated the SRS version to 0.4.
+- Updated the document revision history.
+- Validated all functional requirement identifiers.
+
+### Files Updated
+- docs/SRS.md
+
+### Git Commit
+- abc2a3e - docs: complete functional requirements for remaining system modules
+
+### GitHub Reference
+https://github.com/tahsin2305341391-jpg/FarmChain-Trace/commit/abc2a3e
+
+### Verification
+- Newly added functional requirements: 90
+- Total functional requirements: 148
+- Unique requirement identifiers: 148
+- Missing identifiers: 0
+- Duplicate identifiers: 0
+- Total SRS lines: 973
+- SRS version: 0.4
+- Git diff check: Passed
+- GitHub push: Successful
+
+### Outcome
+The initial functional requirements draft is complete.
+All requirement identifiers from FR-001 to FR-148
+have been validated successfully.
+
+Technical review, implementation, and testing remain pending.
+
+### Next Planned Tasks
+- Define non-functional requirements.
+- Define performance and scalability requirements.
+- Define security and privacy requirements.
+- Define usability and accessibility requirements.
+- Define reliability and maintainability requirements.
+- Establish measurable quality acceptance criteria.
