@@ -233,3 +233,60 @@ The SRS document currently contains 674 lines.
 - Document authentication and authorization requirements.
 - Document role-specific module requirements.
 - Define custody transfer and integrity verification requirements.
+
+---
+
+## Date: 29 November 2026
+
+### Task: SRS Part 3A - Functional Requirements
+
+### Contributor
+- Tahsin
+- Student ID: 2305341391
+
+### Completed Tasks
+- Established functional requirement conventions.
+- Defined requirement priority levels.
+- Documented 15 authentication and authorization requirements.
+- Documented 20 farmer module requirements.
+- Documented 23 custody transfer management requirements.
+- Defined agricultural batch registration requirements.
+- Defined farmer dashboard and batch management requirements.
+- Defined custody transfer initiation requirements.
+- Defined transfer acceptance and rejection requirements.
+- Defined custody record management requirements.
+- Defined database transaction and concurrency requirements.
+- Assigned unique requirement identifiers FR-001 to FR-058.
+- Updated the SRS version to 0.3.
+- Updated the document revision history.
+
+### Files Updated
+- docs/SRS.md
+
+### Git Commit
+- 7ff6380 - docs: define authentication farmer and custody functional requirements
+
+### GitHub Reference
+https://github.com/tahsin2305341391-jpg/FarmChain-Trace/commit/7ff6380
+
+### Verification
+- Total functional requirements: 58
+- Total SRS lines: 802
+- SRS version: 0.3
+- Git diff check: Passed
+- GitHub push: Successful
+
+### Outcome
+The authentication, farmer module, and custody transfer
+functional requirements have been documented.
+
+These requirements will guide subsequent system design,
+database development, API implementation, and testing.
+
+### Next Planned Tasks
+- Define distributor module requirements.
+- Define retailer module requirements.
+- Define consumer module requirements.
+- Define administrator module requirements.
+- Define QR code management requirements.
+- Define hash-chain integrity verification requirements.
