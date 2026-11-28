@@ -684,3 +684,117 @@ implementation verification.
 - Document project risks and limitations.
 - Prepare system design references.
 - Establish requirements-to-design mapping.
+
+---
+
+## Date: 29 November 2026
+
+### Task: SRS Part 8 - Assumptions, Dependencies and System Design References
+
+### Planned Assigned Member
+- Joya
+- Student ID: 2305341509
+
+### Recorded Git Author
+- joya2305341509-lab
+
+### Completed Assumptions
+- Defined 50 assumptions (AS-001 to AS-050).
+- General system assumptions.
+- User assumptions.
+- Operational assumptions.
+- Technical assumptions.
+- Data assumptions.
+
+### Completed Dependencies
+- Defined 40 dependencies (DEP-001 to DEP-040).
+- Software dependencies.
+- Infrastructure dependencies.
+- External service dependencies.
+- Project dependencies.
+- Documented project risks and proposed mitigation strategies.
+
+### System Design References
+- Defined 25 planned design references (SD-001 to SD-025).
+- System architecture and context diagrams.
+- Use case diagrams and specifications.
+- Data flow diagrams.
+- Entity relationship diagram.
+- Database schema and data dictionary.
+- Class diagram.
+- Authentication sequence diagram.
+- Batch registration sequence diagram.
+- Custody transfer sequence diagram.
+- QR traceability sequence diagram.
+- Hash-chain verification sequence diagram.
+- Activity and state machine diagrams.
+- Component and deployment diagrams.
+- Hash-chain integrity design.
+- Role-based access control design.
+- REST API design.
+- User interface wireframes.
+- Security architecture.
+- Requirements-to-design mapping.
+
+### Additional Documentation
+- Defined proposed design file locations.
+- Documented architecture design principles.
+- Defined design consistency and verification guidelines.
+- Defined design change management procedures.
+- Established design completion criteria.
+
+### Files Updated
+- docs/SRS.md
+
+### Git Commit
+- e0aa84d - docs: define assumptions dependencies and system design references
+
+### GitHub Reference
+https://github.com/tahsin2305341391-jpg/FarmChain-Trace/commit/e0aa84d
+
+### Verification
+- SRS version: 0.9
+- Total SRS lines: 2687
+- Functional requirements: 148
+- Non-functional requirements: 85
+- External interface requirements: 80
+- Data requirements: 108
+- Security requirements: 140
+- Business rules: 120
+- System constraints: 80
+- Assumptions: 50
+- Dependencies: 40
+- System design references: 25
+- Total documented identifiers: 876
+- Insertions: 306
+- Deletions: 1
+- Sequential identifier validation: Passed
+- Git diff validation: Passed
+- GitHub push: Successful
+
+### Development Issues and Resolution
+- Synchronized the workspace with the latest develop branch.
+- Preserved all previously documented identifiers.
+- No merge conflicts or formatting errors were reported.
+- Updated SRS version from 0.8 to 0.9.
+
+### Outcome
+The assumptions, dependencies and system design
+references draft has been completed and pushed.
+
+Eight of ten planned SRS drafting milestones
+have been completed.
+
+The 25 design references represent planned
+deliverables rather than completed design artifacts.
+
+Technical consistency review, detailed design
+creation and implementation verification remain pending.
+
+### Next Planned Tasks
+- Define system acceptance criteria.
+- Establish requirements traceability conventions.
+- Prepare requirements traceability matrix.
+- Define verification methods.
+- Complete references.
+- Conduct final SRS consistency review.

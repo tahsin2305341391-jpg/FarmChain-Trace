@@ -99,6 +99,7 @@ completed work, Git commit history, and project journal entries.
 | joya2305341509-lab | Non-functional requirements (NFR-001 to NFR-085), quality acceptance targets and requirement ID validation | 41c42c1 |
 | joya2305341509-lab | Data requirements (DR-001 to DR-108), proposed logical data model, entity attributes and relationships, database integrity constraints, security requirements (SEC-001 to SEC-140), authentication, authorization, JWT, password protection, hash-chain security, privacy and security verification | e537ff5 |
 | tahsin2305341391-jpg | Business rules (BR-001 to BR-120), account and authorization rules, batch registration, custody transfer, distributor movement, retailer availability, QR and consumer traceability rules, hash-chain integrity rules, administrative rules, system constraints (SC-001 to SC-080), technology, architecture, database, security, operational, deployment and development constraints, SRS version 0.8 and identifier validation | d5421ae |
+| joya2305341509-lab | Assumptions (AS-001 to AS-050), dependencies (DEP-001 to DEP-040), project risks and mitigation strategies, system design references (SD-001 to SD-025), proposed design artifact locations, architecture design principles, requirements-to-design mapping guidelines, design consistency and verification, design change management, design completion criteria, SRS version 0.9 and identifier validation | e0aa84d |
 
 Recorded Git authorship is distinguished from
 verified individual contributions and planned
