@@ -1,0 +1,86 @@
+# FarmChain Trace - Project Development Journal
+
+## Project Information
+
+- Project: FarmChain Trace
+- Full Title: Farm-to-Table Supply Chain Traceability Platform
+- Institution: Daffodil International University
+- Development Branch: develop
+
+## Team Members
+
+| Name | Student ID | GitHub Username |
+|---|---|---|
+| Tahsin | 2305341391 | tahsin2305341391-jpg |
+| Joya | 2305341509 | joya2305341509-lab |
+
+---
+
+## Date: 28 November 2026
+
+### Contributor: Tahsin
+
+### Completed Tasks
+- Initialized the FarmChain Trace GitHub repository.
+- Created the initial README.md file.
+- Established the initial version control environment.
+
+### Git Commit
+- c2f6da2 - docs: initialize FarmChain Trace repository
+
+### Outcome
+The project repository was successfully initialized.
+
+### Status
+Completed
+
+---
+
+## Date: 29 November 2026
+
+### Contributor: Tahsin
+
+### Completed Tasks
+- Created the initial project folder structure.
+- Created frontend, backend, database, docs, and tests directories.
+- Created documentation placeholder files.
+- Configured Gitignore rules.
+- Prepared the detailed README documentation.
+- Documented project objectives and planned system features.
+- Documented the planned technology stack.
+- Added team member information and contribution tracking.
+- Configured separate local Git workspaces.
+- Verified GitHub authentication and collaborator access.
+- Prepared the date-wise project development journal.
+
+### Git Commits
+- 30e53bd - chore: initialize project folder structure
+- 4b04a08 - chore: configure gitignore rules
+- 8e6c3dc - docs: add project overview and contribution tracking
+
+### Outcome
+The initial repository structure, documentation, and
+collaboration environment were prepared.
+
+### Status
+Completed
+
+### Next Planned Tasks
+- Finalize project proposal documentation.
+- Prepare contribution guidelines.
+- Update the Notion project workspace.
+- Prepare the complete SRS document.
+- Develop system architecture and design diagrams.
+
+---
+
+## Journal Maintenance Rules
+
+- Record completed tasks by date.
+- Identify the actual contributor.
+- Include relevant Git commit references.
+- Record outcomes and development challenges.
+- Update the journal after completing project tasks.
+- Synchronize project progress with Notion.
+- Push journal updates to the GitHub repository.
+
