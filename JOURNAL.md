@@ -187,3 +187,49 @@ ready for further requirements engineering and review.
 - Document non-functional requirements.
 - Define business rules and system constraints.
 
+
+---
+
+## Date: 29 November 2026
+
+### Task: SRS Part 2 - User Classes and Operating Environment
+
+### Assigned Member
+- Joya
+- Student ID: 2305341509
+
+### Recorded Git Author
+- joya2305341509-lab
+
+### Completed Tasks
+- Defined five primary user classes.
+- Documented user responsibilities and characteristics.
+- Prepared the role and permission matrix.
+- Defined the client operating environment.
+- Documented frontend and backend technologies.
+- Defined the database environment.
+- Documented development tools.
+- Defined the planned deployment environment.
+- Documented system characteristics.
+- Updated SRS version to 0.2.
+- Updated document revision history.
+
+### Files Updated
+- docs/SRS.md
+
+### Git Commit
+- df50da9 - docs: define SRS user roles and operating environment
+
+### GitHub Reference
+https://github.com/tahsin2305341391-jpg/FarmChain-Trace/commit/df50da9
+
+### Outcome
+SRS Part 2 has been drafted and pushed to GitHub.
+The SRS document currently contains 674 lines.
+
+### Next Planned Tasks
+- Define functional requirements.
+- Assign unique functional requirement identifiers.
+- Document authentication and authorization requirements.
+- Document role-specific module requirements.
+- Define custody transfer and integrity verification requirements.
