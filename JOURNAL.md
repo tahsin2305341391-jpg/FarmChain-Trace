@@ -349,3 +349,79 @@ Technical review, implementation, and testing remain pending.
 - Define usability and accessibility requirements.
 - Define reliability and maintainability requirements.
 - Establish measurable quality acceptance criteria.
+
+---
+
+## Date: 29 November 2026
+
+### Task: SRS Part 4 - Non-functional Requirements
+
+### Assigned Member
+- Joya
+- Student ID: 2305341509
+
+### Recorded Git Author
+- joya2305341509-lab
+
+### Completed Tasks
+- Defined performance requirements (NFR-001 to NFR-006).
+- Defined scalability requirements (NFR-007 to NFR-010).
+- Defined security requirements (NFR-011 to NFR-022).
+- Defined reliability requirements (NFR-023 to NFR-029).
+- Defined availability and recovery requirements (NFR-030 to NFR-034).
+- Defined usability requirements (NFR-035 to NFR-044).
+- Defined accessibility requirements (NFR-045 to NFR-050).
+- Defined compatibility requirements (NFR-051 to NFR-055).
+- Defined maintainability requirements (NFR-056 to NFR-064).
+- Defined data integrity requirements (NFR-065 to NFR-072).
+- Defined privacy requirements (NFR-073 to NFR-076).
+- Defined logging and monitoring requirements (NFR-077 to NFR-081).
+- Defined portability requirements (NFR-082 to NFR-085).
+- Established proposed baseline performance test conditions.
+- Prepared the non-functional requirements summary.
+- Updated the SRS version and revision history.
+
+### Repository Synchronization and Recovery
+- Identified outdated local repository state.
+- Created backups of modified documentation files.
+- Preserved local changes using Git stash.
+- Synchronized the local develop branch with GitHub.
+- Restored the NFR draft into the latest SRS document.
+- Preserved all existing functional requirements.
+- Validated functional and non-functional requirement identifiers.
+
+### Files Updated
+- docs/SRS.md
+
+### Git Commit
+- 41c42c1 - docs: define non-functional requirements and quality acceptance targets
+
+### GitHub Reference
+https://github.com/tahsin2305341391-jpg/FarmChain-Trace/commit/41c42c1
+
+### Verification
+- SRS version: 0.5
+- Total SRS lines: 1187
+- Functional requirements: 148
+- Non-functional requirements: 85
+- Total FR and NFR requirements: 233
+- Missing requirement identifiers: 0
+- Duplicate requirement identifiers: 0
+- Git diff check: Passed
+- GitHub push: Successful
+- Repository synchronization: Successful
+
+### Outcome
+The functional and non-functional requirements
+drafts have been completed and their identifiers
+have been validated successfully.
+
+The proposed quality targets remain subject to
+technical review and implementation testing.
+
+### Next Planned Tasks
+- Define external interface requirements.
+- Document user interface requirements.
+- Document hardware interface requirements.
+- Document software interface requirements.
+- Document communication interface requirements.

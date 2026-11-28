@@ -91,6 +91,17 @@ traceability and SHA-256 hash-linked custody records.
 Individual contributions will be updated based on actual
 completed work, Git commit history, and project journal entries.
 
+### Recorded SRS Git Contributions
+
+| Git Author | Documented Work | Commit |
+|---|---|---|
+| joya2305341509-lab | SRS user classes, role permissions, operating environment and system characteristics | df50da9 |
+| joya2305341509-lab | Non-functional requirements (NFR-001 to NFR-085), quality acceptance targets and requirement ID validation | 41c42c1 |
+
+Recorded Git authorship is distinguished from
+verified individual contributions and planned
+implementation responsibilities.
+
 ## Branch Strategy
 - develop: Development and integration
 - main: Planned stable production release
