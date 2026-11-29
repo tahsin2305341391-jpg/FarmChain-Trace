@@ -2685,3 +2685,240 @@ A design artifact may be marked completed only after its actual content has been
 Detailed system design and diagram creation will be performed in the subsequent System Design phase.
 
 ---
+
+# 12. Acceptance Criteria
+
+## 12.1 Overview
+
+This section defines proposed acceptance criteria for FarmChain Trace. Acceptance criteria use AC identifiers and establish observable conditions for evaluating the implemented system.
+
+These criteria supplement the individual software requirements and do not replace their detailed verification obligations. All criteria remain unverified until supporting evidence is recorded.
+
+## 12.2 Authentication and Authorization
+
+| ID | Acceptance Criterion | Verification Method | Status |
+|---|---|---|---|
+| AC-001 | Valid active user credentials provide authorized access. | Functional test | Not Tested |
+| AC-002 | Invalid credentials are rejected without revealing account existence. | Negative test | Not Tested |
+| AC-003 | Inactive accounts cannot access protected resources. | Security test | Not Tested |
+| AC-004 | Passwords are stored using bcrypt rather than plaintext. | Inspection | Not Tested |
+| AC-005 | Successful authentication issues a valid signed JWT. | API test | Not Tested |
+| AC-006 | Expired tokens are rejected. | Security test | Not Tested |
+| AC-007 | Modified tokens are rejected. | Security test | Not Tested |
+| AC-008 | Users are directed to their authorized dashboards. | UI test | Not Tested |
+| AC-009 | Logout removes the client authentication state. | Functional test | Not Tested |
+| AC-010 | Unauthorized roles cannot access protected operations. | Security test | Not Tested |
+
+## 12.3 Farmer Module
+
+| ID | Acceptance Criterion | Verification Method | Status |
+|---|---|---|---|
+| AC-011 | Farmers can access their authorized dashboards. | Functional test | Not Tested |
+| AC-012 | Farmers can register batches using all required product information. | Functional test | Not Tested |
+| AC-013 | Missing mandatory batch fields are rejected. | Negative test | Not Tested |
+| AC-014 | Invalid quantities and future harvest dates are rejected. | Negative test | Not Tested |
+| AC-015 | Every registered batch receives a unique identifier. | Integration test | Not Tested |
+| AC-016 | Batch registration creates the initial custody event. | Integration test | Not Tested |
+| AC-017 | The registering farmer becomes the initial custodian. | Integration test | Not Tested |
+| AC-018 | Farmers can view their authorized batch information. | Functional test | Not Tested |
+| AC-019 | Farmers can initiate transfers to authorized distributors. | Functional test | Not Tested |
+| AC-020 | Farmers cannot modify unauthorized batches or historical custody events. | Security test | Not Tested |
+
+## 12.4 Custody Transfer Management
+
+| ID | Acceptance Criterion | Verification Method | Status |
+|---|---|---|---|
+| AC-021 | Transfers follow the permitted supply chain role sequence. | Integration test | Not Tested |
+| AC-022 | Only the current custodian can initiate a transfer. | Security test | Not Tested |
+| AC-023 | Transfers identify an active authorized recipient. | Functional test | Not Tested |
+| AC-024 | A batch cannot have multiple simultaneous pending transfers. | Concurrency test | Not Tested |
+| AC-025 | Pending transfers do not immediately change custody. | Integration test | Not Tested |
+| AC-026 | Only the intended recipient can accept or reject a transfer. | Security test | Not Tested |
+| AC-027 | Accepted transfers update the current custodian. | Integration test | Not Tested |
+| AC-028 | Accepted transfers create the required custody event. | Integration test | Not Tested |
+| AC-029 | Rejected transfers preserve existing custody. | Integration test | Not Tested |
+| AC-030 | Transfer acceptance and associated updates are atomic. | Transaction test | Not Tested |
+
+## 12.5 Distributor Module
+
+| ID | Acceptance Criterion | Verification Method | Status |
+|---|---|---|---|
+| AC-031 | Distributors can access their authorized dashboards. | Functional test | Not Tested |
+| AC-032 | Incoming transfers are visible to intended distributors. | Functional test | Not Tested |
+| AC-033 | Distributors can accept valid incoming transfers. | Functional test | Not Tested |
+| AC-034 | Distributors can reject valid incoming transfers. | Functional test | Not Tested |
+| AC-035 | Distributors can view batches under their custody. | Functional test | Not Tested |
+| AC-036 | Authorized movement information can be recorded. | Functional test | Not Tested |
+| AC-037 | Movement events contain required location and timestamp information. | Integration test | Not Tested |
+| AC-038 | Movement events are linked to the custody history. | Integration test | Not Tested |
+| AC-039 | Distributors can initiate transfers to authorized retailers. | Functional test | Not Tested |
+| AC-040 | Unauthorized distributor operations are rejected. | Security test | Not Tested |
+
+## 12.6 Retailer Module
+
+| ID | Acceptance Criterion | Verification Method | Status |
+|---|---|---|---|
+| AC-041 | Retailers can access their authorized dashboards. | Functional test | Not Tested |
+| AC-042 | Retailers can view incoming transfers. | Functional test | Not Tested |
+| AC-043 | Retailers can accept valid incoming transfers. | Functional test | Not Tested |
+| AC-044 | Retailers can reject valid incoming transfers. | Functional test | Not Tested |
+| AC-045 | Retailers can view batches under their custody. | Functional test | Not Tested |
+| AC-046 | Authorized retailers can update product availability. | Functional test | Not Tested |
+| AC-047 | Availability updates are persisted correctly. | Integration test | Not Tested |
+| AC-048 | Retailers can generate QR labels for authorized batches. | Functional test | Not Tested |
+| AC-049 | Generated QR labels can be downloaded as PNG images. | Functional test | Not Tested |
+| AC-050 | Unauthorized availability and QR operations are rejected. | Security test | Not Tested |
+
+## 12.7 Consumer and QR Traceability
+
+| ID | Acceptance Criterion | Verification Method | Status |
+|---|---|---|---|
+| AC-051 | Consumers can access public traceability without an account. | Functional test | Not Tested |
+| AC-052 | Supported devices can scan valid QR codes. | Compatibility test | Not Tested |
+| AC-053 | Direct traceability URLs provide an alternative to camera scanning. | Functional test | Not Tested |
+| AC-054 | Valid QR labels resolve to the correct batch. | Integration test | Not Tested |
+| AC-055 | Approved product and origin information is displayed. | UI test | Not Tested |
+| AC-056 | Custody events are displayed in chronological order. | Functional test | Not Tested |
+| AC-057 | Current product availability is displayed. | Functional test | Not Tested |
+| AC-058 | The public integrity verification result is displayed. | Integration test | Not Tested |
+| AC-059 | Invalid traceability identifiers produce appropriate errors. | Negative test | Not Tested |
+| AC-060 | Public users cannot access private data or modify records. | Security test | Not Tested |
+
+## 12.8 Administrator Module
+
+| ID | Acceptance Criterion | Verification Method | Status |
+|---|---|---|---|
+| AC-061 | Only authorized administrators can access administrative functions. | Security test | Not Tested |
+| AC-062 | Administrators can view registered user accounts. | Functional test | Not Tested |
+| AC-063 | Administrators can create authorized user accounts. | Functional test | Not Tested |
+| AC-064 | Administrators can assign permitted roles during account creation. | Functional test | Not Tested |
+| AC-065 | Administrators can activate and deactivate accounts. | Functional test | Not Tested |
+| AC-066 | The last active administrator cannot be deactivated. | Negative test | Not Tested |
+| AC-067 | Administrators can inspect system-wide batch information. | Functional test | Not Tested |
+| AC-068 | Administrators can inspect custody and transfer histories. | Functional test | Not Tested |
+| AC-069 | Administrators can initiate integrity verification. | Functional test | Not Tested |
+| AC-070 | Administrative account management activities are recorded. | Integration test | Not Tested |
+
+## 12.9 Hash-chain Integrity
+
+| ID | Acceptance Criterion | Verification Method | Status |
+|---|---|---|---|
+| AC-071 | Custody event hashes use SHA-256. | Inspection | Not Tested |
+| AC-072 | Initial custody events use the documented genesis reference. | Unit test | Not Tested |
+| AC-073 | Each subsequent event references the preceding event hash. | Unit test | Not Tested |
+| AC-074 | Canonical serialization produces deterministic hash inputs. | Unit test | Not Tested |
+| AC-075 | Unmodified custody chains pass verification. | Integration test | Not Tested |
+| AC-076 | Modified custody event content causes verification failure. | Negative test | Not Tested |
+| AC-077 | Missing or inconsistent event sequences cause verification failure. | Negative test | Not Tested |
+| AC-078 | Final hash and event count mismatches cause verification failure. | Negative test | Not Tested |
+| AC-079 | Verification service errors are distinguished from valid integrity results. | Negative test | Not Tested |
+| AC-080 | Integrity verification does not claim physical product authenticity. | Inspection | Not Tested |
+
+## 12.10 Data and Database Integrity
+
+| ID | Acceptance Criterion | Verification Method | Status |
+|---|---|---|---|
+| AC-081 | Required database entities are implemented using documented migrations. | Inspection | Not Tested |
+| AC-082 | Primary and foreign key constraints are enforced. | Database test | Not Tested |
+| AC-083 | Required attributes cannot contain invalid null values. | Database test | Not Tested |
+| AC-084 | Duplicate unique identifiers are rejected. | Database test | Not Tested |
+| AC-085 | Invalid quantities and unsupported status values are rejected. | Database test | Not Tested |
+| AC-086 | Custody event sequence numbers are unique within each batch. | Database test | Not Tested |
+| AC-087 | Historical records cannot be modified through ordinary application operations. | Security test | Not Tested |
+| AC-088 | Failed atomic operations roll back associated database changes. | Transaction test | Not Tested |
+| AC-089 | Committed data persists after application restart. | Integration test | Not Tested |
+| AC-090 | Database backup and restoration procedures preserve required records. | Recovery test | Not Tested |
+
+## 12.11 Security and Privacy
+
+| ID | Acceptance Criterion | Verification Method | Status |
+|---|---|---|---|
+| AC-091 | Production communication uses HTTPS. | Deployment test | Not Tested |
+| AC-092 | Sensitive configuration is excluded from the Git repository. | Inspection | Not Tested |
+| AC-093 | Database queries use parameterized or equivalently safe operations. | Code review | Not Tested |
+| AC-094 | Backend input validation rejects invalid request data. | Security test | Not Tested |
+| AC-095 | Login rate limiting operates according to documented configuration. | Security test | Not Tested |
+| AC-096 | Resource ownership and custody authorization are enforced. | Security test | Not Tested |
+| AC-097 | Public responses exclude private account information. | Security test | Not Tested |
+| AC-098 | Logs do not expose passwords or authentication tokens. | Inspection | Not Tested |
+| AC-099 | Database access follows documented least privilege principles. | Inspection | Not Tested |
+| AC-100 | Production errors do not expose sensitive implementation details. | Security test | Not Tested |
+
+## 12.12 Non-functional Quality
+
+| ID | Acceptance Criterion | Verification Method | Status |
+|---|---|---|---|
+| AC-101 | Standard API response times satisfy the documented performance target. | Performance test | Not Tested |
+| AC-102 | Public traceability response times satisfy the documented target. | Performance test | Not Tested |
+| AC-103 | QR generation and integrity verification satisfy documented timing targets. | Performance test | Not Tested |
+| AC-104 | The documented concurrent user workload is supported. | Load test | Not Tested |
+| AC-105 | The documented baseline dataset is supported. | Load test | Not Tested |
+| AC-106 | Core workflows operate across the documented supported browsers. | Compatibility test | Not Tested |
+| AC-107 | Interfaces operate within the documented responsive viewport range. | UI test | Not Tested |
+| AC-108 | Applicable accessibility requirements are verified. | Accessibility test | Not Tested |
+| AC-109 | Application failures provide appropriate user feedback. | Reliability test | Not Tested |
+| AC-110 | Critical operations maintain consistent data during concurrent requests. | Concurrency test | Not Tested |
+
+## 12.13 Deployment and Documentation
+
+| ID | Acceptance Criterion | Verification Method | Status |
+|---|---|---|---|
+| AC-111 | The frontend is accessible through a documented public deployment URL. | Deployment test | Not Tested |
+| AC-112 | The deployed frontend communicates with the configured backend. | Integration test | Not Tested |
+| AC-113 | The deployed backend connects to the configured PostgreSQL database. | Deployment test | Not Tested |
+| AC-114 | Production environment configuration excludes exposed secrets. | Inspection | Not Tested |
+| AC-115 | Local installation instructions are documented and reproducible. | Installation test | Not Tested |
+| AC-116 | System design artifacts are created and reviewed against the SRS. | Document review | Not Tested |
+| AC-117 | API documentation matches implemented endpoint contracts. | Document review | Not Tested |
+| AC-118 | Applicable requirements are mapped to design and verification records. | Traceability review | Not Tested |
+| AC-119 | Git contribution records and development journals reflect actual work. | Document review | Not Tested |
+| AC-120 | Required acceptance evidence is available for final supervisor review. | Acceptance review | Not Tested |
+
+## 12.14 Acceptance Process
+
+- Review the approved SRS and detailed system design.
+- Prepare requirement-specific test cases and test data.
+- Configure the documented verification environment.
+- Execute functional, integration, security and quality tests.
+- Record expected results, actual results and supporting evidence.
+- Document identified defects and corrective actions.
+- Retest affected requirements after corrections.
+- Review individual requirement coverage in the traceability matrix.
+- Resolve outstanding mandatory requirement failures before acceptance.
+- Obtain final supervisor review and acceptance.
+
+### 12.14.1 Acceptance Status Definitions
+
+| Status | Meaning |
+|---|---|
+| Not Tested | Verification has not been performed. |
+| Pass | Documented evidence demonstrates satisfaction of the criterion. |
+| Fail | Verification demonstrates that the criterion is not satisfied. |
+| Blocked | Verification cannot proceed due to an unresolved dependency. |
+| Not Applicable | Applicability has been reviewed and an approved justification is recorded. |
+
+### 12.14.2 Final Acceptance Conditions
+
+Final acceptance requires verified mandatory requirements, completed applicable design artifacts, documented test evidence, resolved critical defects, successful deployment and supervisor review. Any approved deviations shall be documented explicitly.
+
+## 12.15 Acceptance Criteria Summary
+
+| Category | Count |
+|---|---:|
+| Authentication and Authorization | 10 |
+| Farmer Module | 10 |
+| Custody Transfer Management | 10 |
+| Distributor Module | 10 |
+| Retailer Module | 10 |
+| Consumer and QR Traceability | 10 |
+| Administrator Module | 10 |
+| Hash-chain Integrity | 10 |
+| Data and Database Integrity | 10 |
+| Security and Privacy | 10 |
+| Non-functional Quality | 10 |
+| Deployment and Documentation | 10 |
+| Total | 120 |
+
+All acceptance criteria are initially classified as Not Tested. Verification results shall be recorded only after actual execution or documented review.
+
+---
