@@ -21,3 +21,14 @@ build/
 
 # Testing
 coverage/
+
+# Node.js dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Debug logs
+npm-debug.log*
