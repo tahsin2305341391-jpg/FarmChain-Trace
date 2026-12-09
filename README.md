@@ -78,8 +78,8 @@ traceability and SHA-256 hash-linked custody records.
 
 | Member | Student ID | GitHub |
 |---|---|---|
-| Tahsin | 2305341391 | [GitHub](https://github.com/tahsin2305341391-jpg) |
-| Joya | 2305341509 | [GitHub](https://github.com/joya2305341509-lab) |
+| Tahsin | 232-35-391| [GitHub](https://github.com/tahsin2305341391-jpg) |
+| Joya |232-35-509| [GitHub](https://github.com/joya2305341509-lab) |
 
 ## Contribution Tracking
 
