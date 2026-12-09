@@ -11,8 +11,8 @@
 
 | Name | Student ID | GitHub Username |
 |---|---|---|
-| Tahsin | 2305341391 | tahsin2305341391-jpg |
-| Joya | 2305341509 | joya2305341509-lab |
+| Tahsin | 232-35-391 | tahsin2305341391-jpg |
+| Joya | 232-35-509 | joya2305341509-lab |
 
 ---
 
